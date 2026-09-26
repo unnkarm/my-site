@@ -26,13 +26,6 @@ export default function Hero() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleScrollToContact = () => {
-    const el = document.getElementById("footer");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section
       id="hero"
@@ -65,14 +58,14 @@ export default function Hero() {
 
             {/* Title with Permanent Marker font style that floats constantly and reacts to hover */}
             <motion.h1 
-              className="font-marker text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-black leading-none uppercase tracking-normal mb-6 select-none cursor-default inline-block origin-center"
+              className="font-marker text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] text-black leading-[1.08] uppercase tracking-normal mb-8 sm:mb-10 select-none cursor-default inline-block origin-center"
               animate={{
-                y: [0, -12, 0],
-                rotate: [0, 0.5, -0.5, 0]
+                y: [0, -10, 0],
+                rotate: [0, 0.4, -0.4, 0]
               }}
               whileHover={{
-                scale: 1.05,
-                rotate: 1.5,
+                scale: 1.03,
+                rotate: 1,
                 transition: { type: "spring", stiffness: 400, damping: 15 }
               }}
               transition={{
@@ -88,23 +81,26 @@ export default function Hero() {
                 }
               }}
             >
-              Unnita <br className="sm:hidden" />
+              <span>Unnita</span>
+              <br />
               <motion.span 
-                className="text-blue-600 inline-block sm:ml-4"
+                className="text-blue-600 inline-block"
                 animate={{
-                  y: [0, 6, 0],
+                  y: [0, 5, 0],
                 }}
                 transition={{
                   duration: 4,
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-              >Karmakar</motion.span>
+              >
+                Karmakar
+              </motion.span>
             </motion.h1>
 
-            {/* Description that drifts/moves constantly */}
+            {/* Description with breathing room and updated technical impact */}
             <motion.p 
-              className="text-lg md:text-xl font-medium text-neutral-500 max-w-2xl mb-10 leading-relaxed"
+              className="text-base sm:text-lg md:text-xl font-medium text-neutral-600 max-w-2xl mb-10 leading-relaxed"
               animate={{
                 y: [0, 4, 0],
                 x: [0, 2, 0]
@@ -115,24 +111,32 @@ export default function Hero() {
                 ease: "easeInOut"
               }}
             >
-              CS Undergrad building high-performance systems by day, weaving interactive user experiences by night.
+              CS Undergrad exploring AI, intelligent systems, and technology built for real-world impact.
             </motion.p>
 
-            {/* CTA Buttons */}
+            {/* Differentiated CTA Buttons */}
             <div className="flex flex-wrap gap-4 justify-center">
               <button
-                onClick={handleScrollToContact}
-                className="group relative inline-flex items-center gap-3 px-8 py-4 bg-black text-white rounded-full font-bold text-xs tracking-wider uppercase overflow-hidden active:scale-95 transition-all duration-200 cursor-pointer shadow-md"
+                onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                className="group relative inline-flex items-center gap-3 px-8 py-4 bg-black text-white rounded-full font-bold text-xs tracking-wider uppercase overflow-hidden active:scale-95 transition-all duration-200 cursor-pointer shadow-md hover:bg-neutral-900 hover:shadow-lg"
               >
-                <span>Get In Touch</span>
+                <span>View My Work</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                {/* Subtle web filament Easter egg on hover */}
+                <div className="absolute top-0 right-0 w-8 h-8 pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity duration-300">
+                  <svg viewBox="0 0 32 32" className="w-full h-full text-white" fill="none" stroke="currentColor" strokeWidth="1">
+                    <line x1="32" y1="0" x2="0" y2="32" />
+                    <path d="M 32 10 C 22 10, 22 22, 10 32" />
+                    <path d="M 32 20 C 26 20, 26 26, 20 32" />
+                  </svg>
+                </div>
               </button>
               
               <button
                 onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
                 className="inline-flex items-center gap-2 px-8 py-4 border-1.5 border-black rounded-full font-bold text-xs tracking-wider uppercase hover:bg-neutral-50 active:scale-95 transition-all duration-200 cursor-pointer bg-white"
               >
-                Learn More
+                More About Me
               </button>
             </div>
           </motion.div>

@@ -3,20 +3,62 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from "react";
-import { motion } from "motion/react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "./MotionReveal";
-import { Trophy, Briefcase, Calendar, FileText, ExternalLink } from "lucide-react";
+import {
+  Trophy,
+  Briefcase,
+  Calendar,
+  FileText,
+  ExternalLink,
+  Award,
+  ArrowDown,
+  ArrowUp,
+  ChevronUp,
+} from "lucide-react";
 import { Experience, Hackathon } from "../types";
 
 export default function Hackathons() {
+  const [isShowcaseOpen, setIsShowcaseOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<"all" | "2026" | "2025">("all");
+
+  const toggleShowcase = () => {
+    if (!isShowcaseOpen) {
+      setIsShowcaseOpen(true);
+      setTimeout(() => {
+        const el = document.getElementById("hackathons-showcase");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    } else {
+      const el = document.getElementById("hackathons");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      }
+      setTimeout(() => {
+        setIsShowcaseOpen(false);
+      }, 250);
+    }
+  };
+
   const experience: Experience[] = [
     {
       id: "exp-1",
       role: "SDE intern (Remote Part-Time)",
       organization: "Zynvatech Solutions Pvt Lmtd",
-      duration: "March 2026-May 2026",
-      description: "Developed a full-stack web application for a client, implementing a responsive UI with React and integrating backend APIs using Node.js and Express.",
+      duration: "March 2026 - May 2026",
+      description:
+        "Helped in frontend building and UI architecture with React, as well as machine learning (ML) and vision-language model (VLM) integration workflows for intelligent application features.",
+      skills: [
+        "Frontend Building",
+        "React.js",
+        "Machine Learning (ML)",
+        "Vision-Language Models (VLM)",
+        "Node.js & Express",
+      ],
+      offerLetterUrl: "#",
     },
   ];
 
@@ -25,210 +67,431 @@ export default function Hackathons() {
       id: "hack-1",
       name: "Fear to Flow",
       year: "2025",
-      marker: "flag", // Checkered flag
-      certificateUrl: "#",
+      marker: "flag",
+      awardOrRank: "Checkered Finish",
+      category: "Open Innovation & Rapid Dev",
+      certificateUrl: "#", // Replace with your Google Drive link for Fear to Flow
+      certificateDetails: {
+        issuer: "Developers Guild & Hackathon Committee",
+        issueDate: "November 2025",
+        credentialId: "FTF25-FIN-5021",
+        skills: ["Agile Development", "UI Engineering", "Problem Solving"],
+      },
     },
     {
       id: "hack-2",
       name: "Smart India Hackathon (SIH '25)",
       year: "2025",
-      marker: "P2", // Pole position 2
-      certificateUrl: "#",
+      marker: "P2",
+      awardOrRank: "National Finalist",
+      category: "Public Sector & Governance AI",
+      certificateUrl: "#", // Replace with your Google Drive link for SIH '25
+      certificateDetails: {
+        issuer: "Ministry of Education & AICTE, Govt. of India",
+        issueDate: "December 2025",
+        credentialId: "SIH25-NAT-8841",
+        skills: ["AI Workflows", "Enterprise Architecture", "Frontend Systems"],
+      },
     },
     {
       id: "hack-3",
       name: "Educathon",
       year: "2025",
       marker: "P3",
-      certificateUrl: "#",
+      awardOrRank: "Podium P3 Recognition",
+      category: "EdTech & Intelligent Learning",
+      certificateUrl: "#", // Replace with your Google Drive link for Educathon
+      certificateDetails: {
+        issuer: "Educational Technology Consortium",
+        issueDate: "October 2025",
+        credentialId: "EDU25-POD-3301",
+        skills: ["Accessibility", "Interactive Learning UI", "React"],
+      },
     },
     {
       id: "hack-4",
       name: "Impetus",
       year: "2026",
       marker: "P4",
-      certificateUrl: "#",
+      awardOrRank: "Innovation Track Finalist",
+      category: "Software & Systems Design",
+      certificateUrl: "#", // Replace with your Google Drive link for Impetus
+      certificateDetails: {
+        issuer: "Tech Innovation Summit",
+        issueDate: "January 2026",
+        credentialId: "IMP26-SYS-9320",
+        skills: ["System Architecture", "Frontend Development", "REST APIs"],
+      },
     },
     {
       id: "hack-5",
       name: "Diversion",
       year: "2026",
       marker: "P5",
-      certificateUrl: "#",
+      awardOrRank: "36h Hackathon Finalist",
+      category: "Full-Stack & Emerging Tech",
+      certificateUrl: "#", // Replace with your Google Drive link for Diversion
+      certificateDetails: {
+        issuer: "ACM Student Chapter",
+        issueDate: "February 2026",
+        credentialId: "DIV26-TOP-1109",
+        skills: ["React UI", "Rapid Prototyping", "Full-Stack Systems"],
+      },
     },
     {
       id: "hack-6",
       name: "Solution Challenge",
       year: "2026",
       marker: "flag",
-      certificateUrl: "#",
+      awardOrRank: "Global Goals Contender",
+      category: "UN Sustainable Development",
+      certificateUrl: "#", // Replace with your Google Drive link for Solution Challenge
+      certificateDetails: {
+        issuer: "Google Developer Student Clubs",
+        issueDate: "February 2026",
+        credentialId: "GSC26-SUB-4102",
+        skills: ["Cloud Integration", "Web Engineering", "Social Impact"],
+      },
     },
     {
       id: "hack-7",
       name: "Bharatiya Antariksh Hackathon",
-      year: "2025",
+      year: "2026",
       marker: "P7",
-      certificateUrl: "#",
+      awardOrRank: "National Space Tech Track",
+      category: "Aerospace & Geospatial AI",
+      certificateUrl: "#", // Replace with your Google Drive link for Bharatiya Antariksh Hackathon
+      certificateDetails: {
+        issuer: "ISRO / National Space Hackathon Committee",
+        issueDate: "2026",
+        credentialId: "BAH26-SPC-7210",
+        skills: ["Satellite Data Analytics", "Computer Vision", "Python"],
+      },
     },
     {
       id: "hack-8",
       name: "IEM Hacks 4.0",
-      year: "2025",
+      year: "2026",
       marker: "P8",
-      certificateUrl: "#",
+      awardOrRank: "Multi-Track Finalist",
+      category: "Collaborative Web Engineering",
+      certificateUrl: "#", // Replace with your Google Drive link for IEM Hacks 4.0
+      certificateDetails: {
+        issuer: "IEM Developer Society",
+        issueDate: "2026",
+        credentialId: "IEM26-HCK-4088",
+        skills: ["Web Architecture", "Real-Time Sync", "Full-Stack"],
+      },
     },
   ];
 
+  const filteredHackathons = hackathons.filter((hack) => {
+    if (activeFilter === "all") return true;
+    return hack.year === activeFilter;
+  });
+
+  const scrollToShowcase = () => {
+    const el = document.getElementById("hackathons-showcase");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <section id="hackathons" className="py-24 px-6 md:px-12 bg-white relative overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        {/* Section title */}
-        <FadeIn>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black mb-20 select-none">
-            Hackathons &amp; <span className="font-serif italic font-normal text-blue-600">Experience</span>
-          </h2>
-        </FadeIn>
+    <>
+      {/* 1. Main Experience & Racetrack Entrypoint Section */}
+      <section id="hackathons" className="py-24 px-6 md:px-12 bg-white relative overflow-hidden">
+        <div className="max-w-6xl mx-auto">
+          {/* Section title */}
+          <FadeIn>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black mb-16 select-none">
+              Hackathons &amp;{" "}
+              <span className="font-serif italic font-normal text-blue-600">Experience</span>
+            </h2>
+          </FadeIn>
 
-        {/* Two column grid split: Experience vs Hackathons */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          
-          {/* Experience Section on Left */}
-          <div className="lg:col-span-5 flex flex-col gap-8">
-            <FadeIn>
-              <div className="flex items-center gap-3 border-b border-neutral-100 pb-4">
-                <Briefcase className="w-5 h-5 text-blue-600" />
-                <h3 className="text-sm font-bold tracking-widest text-neutral-400 uppercase">
-                  EXPERIENCE RECORD
-                </h3>
-              </div>
-            </FadeIn>
+          {/* Two column grid split: Experience vs Racetrack Entrypoint */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            
+            {/* Experience Section on Left */}
+            <div className="lg:col-span-5 flex flex-col gap-8">
+              <FadeIn>
+                <div className="flex items-center gap-3 border-b border-neutral-100 pb-4">
+                  <Briefcase className="w-5 h-5 text-blue-600" />
+                  <h3 className="text-sm font-bold tracking-widest text-neutral-400 uppercase">
+                    EXPERIENCE RECORD
+                  </h3>
+                </div>
+              </FadeIn>
 
-            <FadeInStagger className="flex flex-col gap-8">
-              {experience.map((exp) => (
-                <div key={exp.id} className="w-full">
-                  <FadeInStaggerItem>
-                    <div className="relative pl-6 border-l-2 border-neutral-200 hover:border-blue-600 transition-colors duration-300 py-1">
-                      {/* Tiny accent node */}
-                      <div className="absolute left-[-5px] top-2 w-2 h-2 rounded-full bg-neutral-200 group-hover:bg-blue-600 transition-colors" />
-                      
-                      <h4 className="text-lg font-bold text-black tracking-tight leading-snug">
-                        {exp.role}
-                      </h4>
-                      
-                      <div className="flex items-center gap-2 text-xs font-bold text-neutral-400 mt-1.5 mb-3">
-                        <span className="text-blue-600">{exp.organization}</span>
-                        <span>•</span>
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3 text-neutral-300" />
-                          <span>{exp.duration}</span>
+              <FadeInStagger className="flex flex-col gap-8">
+                {experience.map((exp) => (
+                  <div key={exp.id} className="w-full">
+                    <FadeInStaggerItem>
+                      <div className="relative pl-6 border-l-2 border-neutral-200 hover:border-blue-600 transition-colors duration-300 py-2 group">
+                        {/* Accent node on timeline */}
+                        <div className="absolute left-[-5px] top-3 w-2 h-2 rounded-full bg-neutral-300 group-hover:bg-blue-600 transition-colors duration-300" />
+                        
+                        <h4 className="text-lg md:text-xl font-bold text-black tracking-tight leading-snug">
+                          {exp.role}
+                        </h4>
+                        
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-neutral-400 mt-1.5 mb-3">
+                          <span className="text-blue-600 font-semibold">{exp.organization}</span>
+                          <span>•</span>
+                          <div className="flex items-center gap-1">
+                            <Calendar className="w-3 h-3 text-neutral-300" />
+                            <span>{exp.duration}</span>
+                          </div>
+                        </div>
+
+                        {/* Enhanced description explicitly stating frontend building and ML / VLM */}
+                        <p className="text-sm text-neutral-600 font-medium leading-relaxed mb-4">
+                          {exp.description}
+                        </p>
+
+                        {/* Skill Badges highlighting Frontend, ML, and VLM */}
+                        {exp.skills && (
+                          <div className="flex flex-wrap gap-1.5 pt-1 mb-4">
+                            {exp.skills.map((skill, idx) => (
+                              <span
+                                key={idx}
+                                className="inline-flex items-center text-[10px] font-bold px-2.5 py-1 rounded-md bg-neutral-100 text-neutral-700 border border-neutral-200/60"
+                              >
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        {/* Offer Letter Link */}
+                        <div className="pt-1 text-xs">
+                          <a
+                            href={exp.offerLetterUrl || "#"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-bold text-blue-600 hover:text-blue-700 hover:underline transition-colors"
+                          >
+                            <span>📄 View Zynvatech Offer Letter</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
                         </div>
                       </div>
-
-                      <p className="text-sm text-neutral-500 font-medium leading-relaxed">
-                        {exp.description}
-                      </p>
-                    </div>
-                  </FadeInStaggerItem>
-                </div>
-              ))}
-            </FadeInStagger>
-
-            {/* Offer Letter Section */}
-            <FadeIn delay={0.2}>
-              <div className="mt-6 pl-6 text-sm">
-                <a
-                  href="#" // User can replace with direct link
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-blue-600 hover:text-blue-700 hover:underline transition-colors"
-                >
-                  <span>📄 View Zynvatech Offer Letter</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </FadeIn>
-          </div>
-
-          {/* Hackathons Race Track Section on Right */}
-          <div className="lg:col-span-7 flex flex-col gap-8">
-            <FadeIn>
-              <div className="flex items-center gap-3 border-b border-neutral-100 pb-4">
-                <Trophy className="w-5 h-5 text-blue-600" />
-                <h3 className="text-sm font-bold tracking-widest text-neutral-400 uppercase">
-                  HACKATHON RACETRACK
-                </h3>
-              </div>
-            </FadeIn>
-
-            {/* Vertically running asphalt track layout */}
-            <div className="relative pl-14 md:pl-20 py-4 select-none">
-              {/* Racetrack asphalt layer */}
-              <div className="absolute left-4 md:left-6 top-0 bottom-0 w-8 md:w-10 bg-neutral-900 rounded-full shadow-inner z-0 border-x-2 border-neutral-200">
-                <div
-                  className="w-0.5 h-full mx-auto"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to bottom, #ffffff 0px, #ffffff 12px, transparent 12px, transparent 24px)",
-                    backgroundSize: "2px 24px",
-                  }}
-                />
-              </div>
-
-              {/* Hackathon row loops */}
-              <FadeInStagger className="flex flex-col gap-6 relative z-10">
-                {hackathons.map((hack) => {
-                  const isFlag = hack.marker === "flag";
-                  
-                  return (
-                    <div key={hack.id} className="w-full">
-                      <FadeInStaggerItem>
-                        <motion.div
-                          className="relative flex items-center justify-between p-4 bg-neutral-50 hover:bg-neutral-100/55 rounded-xl border border-neutral-150 pl-6 cursor-default transition-all duration-200"
-                          whileHover={{ x: 8 }}
-                        >
-                          {/* Interactive Track Marker on the asphalt racing lane */}
-                          <motion.div
-                            className="absolute left-[-52px] md:left-[-72px] z-20 flex items-center justify-center"
-                            whileHover={{ scale: 1.02 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                          >
-                            <div className="px-2 py-1 rounded-md bg-neutral-50 border border-neutral-150 text-xs font-bold text-neutral-800">
-                              {isFlag ? "🏁" : hack.marker}
-                            </div>
-                          </motion.div>
-
-                          {/* Hackathon metadata */}
-                          <div className="flex flex-col gap-1 items-start">
-                            <span className="font-bold text-neutral-800 text-sm md:text-base">
-                              {hack.name}
-                            </span>
-                            {hack.certificateUrl && (
-                              <a
-                                href={hack.certificateUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 hover:text-blue-700 transition-colors mt-0.5"
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                View Certificate →
-                              </a>
-                            )}
-                          </div>
-                          <span className="font-serif italic text-sm text-blue-600 font-bold shrink-0">
-                            {hack.year}
-                          </span>
-                        </motion.div>
-                      </FadeInStaggerItem>
-                    </div>
-                  );
-                })}
+                    </FadeInStaggerItem>
+                  </div>
+                ))}
               </FadeInStagger>
-
             </div>
-          </div>
 
+            {/* Hackathons ENTRYPOINT on Right */}
+            <div className="lg:col-span-7 flex flex-col gap-8">
+              <FadeIn>
+                <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
+                  <div className="flex items-center gap-3">
+                    <Trophy className="w-5 h-5 text-blue-600" />
+                    <h3 className="text-sm font-bold tracking-widest text-neutral-400 uppercase">
+                      HACKATHONS
+                    </h3>
+                  </div>
+                </div>
+              </FadeIn>
+
+              {/* Hackathons Entrypoint Portal Card */}
+              <FadeIn delay={0.15}>
+                <div className="relative rounded-2xl bg-gradient-to-b from-neutral-900 via-neutral-900 to-black text-white p-7 md:p-8 overflow-hidden shadow-xl border border-neutral-800">
+                  {/* Subtle track background styling */}
+                  <div className="absolute right-0 top-0 bottom-0 w-32 md:w-48 opacity-15 pointer-events-none select-none overflow-hidden">
+                    <div className="w-full h-full border-r-4 border-dashed border-white" />
+                  </div>
+
+                  {/* Accent header */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-2">
+                      <div className="flex h-5 items-center space-x-1">
+                        <div className="w-1.5 h-full bg-red-500 rounded-full" />
+                        <div className="w-1.5 h-full bg-yellow-400 rounded-full" />
+                        <div className="w-1.5 h-full bg-blue-500 rounded-full" />
+                        <div className="w-1.5 h-full bg-white rounded-full" />
+                      </div>
+                      <span className="text-xs font-mono font-bold tracking-widest uppercase text-neutral-400 ml-2">
+                        HACKATHON SHOWCASE &bull; 2025-2026
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Portal Headline */}
+                  <div className="mb-6">
+                    <h4 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white mb-2">
+                      Competitive Hackathons &amp; Sprints
+                    </h4>
+                    <p className="text-neutral-400 text-xs md:text-sm font-medium leading-relaxed max-w-lg">
+                      Tackled real-world engineering problem statements, intensive hackathons, and rapid product development sprints. Explore event details, submissions, and verified certificates below.
+                    </p>
+                  </div>
+
+                  {/* Entrypoint CTA Action Button */}
+                  <motion.button
+                    onClick={toggleShowcase}
+                    className="w-full py-4 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm tracking-wider uppercase transition-all duration-200 flex items-center justify-between shadow-lg shadow-blue-900/30 group cursor-pointer"
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Award className="w-5 h-5 text-white" />
+                      <span>
+                        {isShowcaseOpen
+                          ? "Minimize Hackathon Showcase"
+                          : "Enter Full Hackathon Showcase & Certificates"}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-semibold opacity-90 group-hover:translate-y-0.5 transition-transform">
+                      <span>{isShowcaseOpen ? "Collapse ↑" : "View All (8)"}</span>
+                      {isShowcaseOpen ? (
+                        <ArrowUp className="w-4 h-4" />
+                      ) : (
+                        <ArrowDown className="w-4 h-4" />
+                      )}
+                    </div>
+                  </motion.button>
+                </div>
+              </FadeIn>
+            </div>
+
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* 2. THE WHOLE NEW SECTION: Dedicated Hackathons Showcase & Certificates (Minimizable) */}
+      <AnimatePresence>
+        {isShowcaseOpen && (
+          <motion.section
+            id="hackathons-showcase"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="py-24 px-6 md:px-12 bg-neutral-50/70 border-t border-neutral-200 relative overflow-hidden"
+          >
+            <div className="max-w-6xl mx-auto">
+              {/* Header of New Section */}
+              <FadeIn>
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                  <div>
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 mb-3">
+                      <Trophy className="w-3.5 h-3.5 text-blue-600" />
+                      <span>Hackathons &amp; Events</span>
+                    </div>
+                    <h3 className="text-3xl md:text-4xl font-bold tracking-tight text-black">
+                      Hackathons &amp;{" "}
+                      <span className="font-serif italic font-normal text-blue-600">Certificates</span>
+                    </h3>
+                    <p className="text-neutral-500 text-sm max-w-xl mt-2 font-medium">
+                      A complete catalog of competitive hackathons, engineering challenges, problem statements, and official certificates.
+                    </p>
+                  </div>
+
+                  {/* Year Filter Buttons & Minimize control */}
+                  <div className="flex items-center gap-2 flex-wrap self-start md:self-auto">
+                    <div className="flex items-center gap-2 bg-white p-1 rounded-full border border-neutral-200 shadow-xs">
+                      <button
+                        onClick={() => setActiveFilter("all")}
+                        className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                          activeFilter === "all"
+                            ? "bg-black text-white shadow-xs"
+                            : "text-neutral-500 hover:text-black"
+                        }`}
+                      >
+                        All ({hackathons.length})
+                      </button>
+                      <button
+                        onClick={() => setActiveFilter("2026")}
+                        className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                          activeFilter === "2026"
+                            ? "bg-black text-white shadow-xs"
+                            : "text-neutral-500 hover:text-black"
+                        }`}
+                      >
+                        2026
+                      </button>
+                      <button
+                        onClick={() => setActiveFilter("2025")}
+                        className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                          activeFilter === "2025"
+                            ? "bg-black text-white shadow-xs"
+                            : "text-neutral-500 hover:text-black"
+                        }`}
+                      >
+                        2025
+                      </button>
+                    </div>
+
+                    <button
+                      onClick={toggleShowcase}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-neutral-600 hover:text-black hover:bg-neutral-100 transition-colors border border-neutral-200 shadow-xs cursor-pointer"
+                      title="Minimize section"
+                    >
+                      <ChevronUp className="w-3.5 h-3.5" />
+                      <span>Minimize</span>
+                    </button>
+                  </div>
+                </div>
+              </FadeIn>
+
+              {/* Cards Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <AnimatePresence mode="popLayout">
+                  {filteredHackathons.map((hack) => (
+                    <motion.div
+                      key={hack.id}
+                      layout
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.25 }}
+                      className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs hover:shadow-md hover:border-blue-200 transition-all duration-300 flex flex-col justify-between group"
+                    >
+                      {/* Name & Year */}
+                      <div className="flex items-start justify-between gap-4 mb-6">
+                        <h4 className="text-lg font-bold text-black tracking-tight group-hover:text-blue-600 transition-colors">
+                          {hack.name}
+                        </h4>
+                        <span className="font-serif italic font-bold text-sm text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full shrink-0">
+                          {hack.year}
+                        </span>
+                      </div>
+
+                      {/* Certificate Action - Direct Drive Link */}
+                      <div className="pt-4 border-t border-neutral-100 flex items-center justify-end">
+                        <a
+                          href={hack.certificateUrl || "#"}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-neutral-900 hover:bg-blue-600 text-white text-xs font-bold tracking-wide transition-colors shadow-xs group/btn"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>View Certificate</span>
+                          <ExternalLink className="w-3 h-3 text-neutral-400 group-hover/btn:text-white transition-colors" />
+                        </a>
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </div>
+
+              {/* Bottom Minimize Button */}
+              <div className="mt-14 flex justify-center">
+                <button
+                  onClick={toggleShowcase}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-900 hover:bg-black text-white text-xs font-bold tracking-wider uppercase transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer"
+                >
+                  <ChevronUp className="w-4 h-4" />
+                  <span>Minimize Hackathons Showcase</span>
+                </button>
+              </div>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

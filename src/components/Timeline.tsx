@@ -32,11 +32,12 @@ export default function Timeline() {
       subtitle: "Zynvatech Solutions Pvt Lmtd",
       duration: "March 2026 - May 2026",
       location: "Remote",
-      description: "Developed a full-stack web application for a client, implementing a responsive UI with React and integrating backend APIs.",
+      description: "Helped in frontend building and UI engineering with React, as well as hands-on development in Machine Learning (ML) pipelines and Vision-Language Models (VLM).",
       details: [
-        "Built responsive UI features using React and modern CSS framework utilities.",
+        "Built responsive frontend UI and components using React and modern styling.",
+        "Contributed to Machine Learning (ML) features and Vision-Language Model (VLM) integration workflows.",
         "Integrated secure REST API endpoints with Node.js and Express.",
-        "Improved application loading speed by optimizing state updates and components structure."
+        "Improved application loading speed and client-side performance."
       ],
       icon: Briefcase,
     },

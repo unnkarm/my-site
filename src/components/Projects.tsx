@@ -6,22 +6,12 @@
 import React from "react";
 import { motion } from "motion/react";
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "./MotionReveal";
-import { Github, ExternalLink, Code2 } from "lucide-react";
+import { Github, ExternalLink, Code2, Users } from "lucide-react";
 import { Project } from "../types";
 
 export default function Projects() {
   const projects: Project[] = [
-    {
-      id: "project-1",
-      title: "StrydeX: AI Sports Analytics Platform",
-      date: "2026",
-      problem: "Traditional sports tactical analysis requires tedious, manual video tag-reviews and hand-written clip annotations.",
-      solution: "Engineered an end-to-end automated action-recognition pipeline using PyTorch & OpenCV, streaming real-time analytics to a responsive React dashboard powered by FastAPI.",
-      tech: ["Python", "FastAPI", "React", "PyTorch"],
-      github: "https://github.com/unnita-karmakar/athletavision",
-      demo: "https://github.com/unnita-karmakar/athletavision",
-      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHghpvzSNLwjmsjnkEVde-TAKRMd0WnQpCxl2B8xBsnw&s=10",
-    },
+    
     {
       id: "project-3",
       title: "MeetPilot: AI Meeting Assistant",
@@ -29,8 +19,8 @@ export default function Projects() {
       problem: "Teams struggle to keep track of key decisions, action items, and transcripts across multiple online video conferences.",
       solution: "Developed an intelligent meeting assistant platform using real-time speech-to-text APIs and LLM summarization pipelines to automatically generate structured summaries and action items.",
       tech: ["Next.js", "FastAPI", "OpenAI API", "WebRTC"],
-      github: "https://github.com/unnkarm",
-      demo: "https://github.com/unnkarm",
+      github: "https://github.com/unnkarm/meetpilot.git",
+      demo: "https://meetpilot-ai-agent.vercel.app",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNFovtm2xXafHJ1DljctAEsS59GMduWxgfHsV7oxx_oOfjUFmTWAjRFCo&s=10",
     },
     {
@@ -40,9 +30,21 @@ export default function Projects() {
       problem: "Students and researchers waste hundreds of hours filtering through dense journals and paper PDFs without a unified query database.",
       solution: "Developed an intelligent research coordinator using advanced Retrieval-Augmented Generation (RAG) with vector search databases to parse and cross-reference documents.",
       tech: ["PyTorch", "RAG Systems", "Vector Databases", "Docker"],
-      github: "https://github.com/unnita-karmakar/scriboscribe",
-      demo: "https://github.com/unnita-karmakar/scriboscribe",
+      github: "https://github.com/unnkarm/MindSaathi.git",
+      demo: "https://mind-saathi.vercel.app",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy8rJrSv45CKWLdglXxRuTF-WD0-ZMZ6BngH3Nysk-BQ&s=10",
+    },
+    {
+      id: "project-folio",
+      title: "Folio: AI Event Photography Platform",
+      date: "2026",
+      collaboration: "Team of 3",
+      problem: "Event attendees struggle to find their photos among thousands of shots, while photographers lack unified tools to design, preview, and print albums.",
+      solution: "Collaborated with two teammates to build an enterprise event photography platform with AI facial recognition guest portals, an interactive Konva/PSD canvas studio, realistic 3D album previews, and print-ready PDF export.",
+      tech: ["Next.js 16", "Three.js", "Gemini AI", "Supabase", "Konva"],
+      github: "https://github.com/Antarik06/Folio",
+      demo: "https://folio-wheat-chi.vercel.app/",
+      image: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=800&auto=format&fit=crop",
     },
   ];
 
@@ -64,7 +66,20 @@ export default function Projects() {
           {projects.map((project) => (
             <div key={project.id} className="h-full w-full">
               <FadeInStaggerItem className="h-full">
-                <div className="group flex flex-col h-full bg-white border border-neutral-150 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden text-left">
+                <div className="group relative flex flex-col h-full bg-white border border-neutral-150 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden text-left">
+                  {/* Easter Egg: Delicate corner spiderweb appears on hover */}
+                  <div className="absolute top-0 right-0 w-16 h-16 pointer-events-none opacity-0 group-hover:opacity-100 transition-all duration-300 z-20 overflow-hidden">
+                    <svg viewBox="0 0 64 64" className="w-full h-full text-red-500/40" fill="none" stroke="currentColor" strokeWidth="1.2">
+                      <line x1="64" y1="0" x2="0" y2="64" />
+                      <line x1="64" y1="0" x2="18" y2="64" strokeDasharray="2 2" />
+                      <line x1="64" y1="0" x2="40" y2="64" />
+                      <line x1="64" y1="0" x2="0" y2="40" />
+                      <line x1="64" y1="0" x2="0" y2="18" strokeDasharray="2 2" />
+                      <path d="M 64 16 C 50 16, 48 32, 48 0" />
+                      <path d="M 64 32 C 38 32, 32 38, 32 0" />
+                      <path d="M 64 48 C 26 48, 16 52, 16 0" />
+                    </svg>
+                  </div>
                   
                   {/* Browser window top bar */}
                   <div className="flex items-center justify-between px-3 py-2 bg-neutral-50 border-b border-neutral-100 select-none">
@@ -99,9 +114,17 @@ export default function Projects() {
                         <h3 className="text-sm font-bold text-black tracking-tight leading-snug group-hover:text-blue-600 transition-colors">
                           {project.title}
                         </h3>
-                        <span className="text-[10px] font-bold text-neutral-400">
-                          {project.date}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold text-neutral-400">
+                            {project.date}
+                          </span>
+                          {project.collaboration && (
+                            <span className="inline-flex items-center gap-1 text-[9px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200/60">
+                              <Users className="w-2.5 h-2.5" />
+                              <span>{project.collaboration}</span>
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       {/* Problem/Solution block (Dense & Compact inline style) */}
@@ -132,21 +155,23 @@ export default function Projects() {
                       </div>
 
                       {/* Links */}
-                      <div className="flex items-center gap-4 text-[11px]">
+                      <div className="flex items-center gap-5 text-sm">
                         <a
                           href={project.github}
                           target="_blank"
-                          className="inline-flex items-center gap-1 font-bold text-black hover:text-blue-600 transition-colors"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-bold text-neutral-800 hover:text-blue-600 transition-colors"
                         >
-                          <Github className="w-3.5 h-3.5" />
+                          <Github className="w-4 h-4" />
                           <span>Source</span>
                         </a>
                         <a
                           href={project.demo}
                           target="_blank"
-                          className="inline-flex items-center gap-1 font-bold text-blue-600 hover:text-blue-800 transition-colors"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-bold text-blue-600 hover:text-blue-800 transition-colors"
                         >
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          <ExternalLink className="w-4 h-4" />
                           <span>Demo</span>
                         </a>
                       </div>

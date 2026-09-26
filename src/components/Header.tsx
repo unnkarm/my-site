@@ -49,8 +49,59 @@ export default function Header({ activeSection }: HeaderProps) {
       }`}
       id="portfolio-header"
     >
-      {/* Brand logo removed */}
-      <div className="logo select-none w-8 h-8 md:block hidden"></div>
+      {/* Small Spider-Man Icon Easter Egg */}
+      <motion.div
+        className="relative group select-none cursor-pointer hidden md:flex items-center"
+        whileHover={{ scale: 1.15, rotate: -6 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={() => {
+          window.dispatchEvent(new CustomEvent("spidey-burst", { detail: { x: 45, y: 35 } }));
+        }}
+        title="Spidey-Sense Active!"
+      >
+        <div className="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 border border-red-200 flex items-center justify-center transition-colors shadow-xs">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            className="transition-transform duration-300 group-hover:scale-105"
+          >
+            {/* Mask Base */}
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12C2 16.5 6 22 12 26C18 22 22 16.5 22 12C22 6.48 17.52 2 12 2Z"
+              fill="#e2111c"
+              stroke="#000"
+              strokeWidth="1.5"
+            />
+            {/* Left Eye Lens (Squints on hover) */}
+            <path
+              d="M11.5 13.5C8 13.5 5 11 4 9C6.5 7 10 9 11.5 13.5Z"
+              fill="white"
+              stroke="#000"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+              className="transition-all duration-200 group-hover:scale-y-75 origin-center"
+            />
+            {/* Right Eye Lens (Squints on hover) */}
+            <path
+              d="M12.5 13.5C16 13.5 19 11 20 9C17.5 7 14 9 12.5 13.5Z"
+              fill="white"
+              stroke="#000"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+              className="transition-all duration-200 group-hover:scale-y-75 origin-center"
+            />
+            {/* Web lines on mask */}
+            <path d="M12 2V26M2 12H22" stroke="rgba(0,0,0,0.25)" strokeWidth="0.8" />
+          </svg>
+        </div>
+
+        {/* Hover Tooltip */}
+        <div className="absolute left-10 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap bg-black text-white text-[9px] font-bold px-2 py-1 rounded shadow-md border border-neutral-700">
+          🕷️ Spidey-Sense Active!
+        </div>
+      </motion.div>
 
       {/* Navigation center bar */}
       <nav className="hidden md:flex items-center gap-8 text-xs font-bold tracking-widest text-neutral-500">
@@ -88,40 +139,8 @@ export default function Header({ activeSection }: HeaderProps) {
         </div>
       </div>
 
-      {/* Subtle web thread line and hanging spider decoration */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-red-500/60 to-transparent pointer-events-none" />
-      <div className="absolute bottom-[-24px] right-24 pointer-events-none select-none md:block hidden">
-        <div className="w-[1px] h-6 bg-neutral-300 mx-auto" />
-        <motion.div
-          animate={{ rotate: [-12, 12, -12] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-          className="w-5 h-5 flex items-center justify-center origin-top"
-        >
-          {/* Detailed Spider SVG */}
-          <svg
-            viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="#e2111c"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.15)]"
-          >
-            {/* Body */}
-            <circle cx="12" cy="14" r="3" fill="#e2111c" />
-            <circle cx="12" cy="8" r="1.5" fill="#e2111c" />
-            {/* Legs */}
-            <path d="M9 13 C 6 12, 5 9, 6 6" />
-            <path d="M9 14 C 5 14, 4 12, 5 9" />
-            <path d="M9 15 C 5 16, 4 18, 5 21" />
-            <path d="M15 13 C 18 12, 19 9, 18 6" />
-            <path d="M15 14 C 19 14, 20 12, 19 9" />
-            <path d="M15 15 C 19 16, 20 18, 19 21" />
-          </svg>
-        </motion.div>
-      </div>
+      {/* Subtle web thread line across header */}
+      <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent pointer-events-none" />
     </motion.header>
   );
 }

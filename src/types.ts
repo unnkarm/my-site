@@ -13,6 +13,7 @@ export interface Project {
   github?: string;
   demo?: string;
   image: string;
+  collaboration?: string;
 }
 
 export interface Skill {
@@ -39,6 +40,8 @@ export interface Experience {
   organization: string;
   duration: string;
   description: string;
+  skills?: string[];
+  offerLetterUrl?: string;
 }
 
 export interface Hackathon {
@@ -46,5 +49,13 @@ export interface Hackathon {
   name: string;
   year: string;
   marker: string; // 'flag', 'P2', 'P3', etc.
+  category?: string;
+  awardOrRank?: string;
   certificateUrl?: string;
+  certificateDetails?: {
+    issuer?: string;
+    issueDate?: string;
+    credentialId?: string;
+    skills?: string[];
+  };
 }

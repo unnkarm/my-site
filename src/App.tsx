@@ -13,17 +13,25 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
-    const sectionIds = ["hero", "about", "skills", "projects", "hackathons", "footer"];
-    
+    const sectionIds = [
+      "hero",
+      "about",
+      "skills",
+      "projects",
+      "hackathons",
+      "hackathons-showcase",
+      "footer",
+    ];
+
     // Create intersection observers for each section
     const observers = sectionIds.map((id) => {
       const el = document.getElementById(id);
       if (!el) return null;
-      
+
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
-            setActiveSection(id);
+            setActiveSection(id === "hackathons-showcase" ? "hackathons" : id);
           }
         },
         {
