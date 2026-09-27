@@ -27,9 +27,9 @@ export default function Projects() {
       id: "project-2",
       title: "MindSaathi",
       date: "2025",
-      problem: "Students and researchers waste hundreds of hours filtering through dense journals and paper PDFs without a unified query database.",
-      solution: "Developed an intelligent research coordinator using advanced Retrieval-Augmented Generation (RAG) with vector search databases to parse and cross-reference documents.",
-      tech: ["PyTorch", "RAG Systems", "Vector Databases", "Docker"],
+      problem: "Early cognitive changes can be difficult to track consistently, while patients and clinicians need a structured view of cognitive domains, risk patterns, and progress over time.",
+      solution: "Built a full-stack cognitive risk assessment platform with neuropsychological test modules, normalized scoring, ML-assisted risk categorization, longitudinal dashboards, doctor-patient workflows, and a clinically guarded RAG assistant for safe medical explanations.",
+      tech: ["React + Vite", "FastAPI", "ML Scoring Engine", "Firebase", "RAG NeuroBot"],
       github: "https://github.com/unnkarm/MindSaathi.git",
       demo: "https://mind-saathi.vercel.app",
       image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy8rJrSv45CKWLdglXxRuTF-WD0-ZMZ6BngH3Nysk-BQ&s=10",
@@ -45,6 +45,36 @@ export default function Projects() {
       github: "https://github.com/Antarik06/Folio",
       demo: "https://folio-wheat-chi.vercel.app/",
       image: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=800&auto=format&fit=crop",
+    },
+  ];
+
+  const miniProjects = [
+    {
+      title: "VanguardX",
+      subtitle: "Predictive Health Intelligence",
+      description: "Analyzes heart rate, SpO2, and fatigue indicators with Random Forest models to estimate recovery timelines and flag physiological anomalies.",
+      focus: "Systems modeling, applied ML",
+      techniques: "Feature engineering, ensemble learning",
+      github: "https://github.com/unnkarm/healthdashx",
+      demo: "https://vanguardx-mhvdvusptgkamty3zmhy25.streamlit.app/",
+    },
+    {
+      title: "JobFitX",
+      subtitle: "NLP-Based Matching Engine",
+      description: "Aligns job descriptions with resumes using TF-IDF vectorization and semantic similarity scoring to identify role fit and skill gaps.",
+      focus: "NLP fundamentals, information retrieval",
+      techniques: "Vector space models",
+      github: "https://github.com/unnkarm/jobfitx",
+      demo: "https://jobfitx-rkl95gfptrbivq4p8rvnae.streamlit.app/",
+    },
+    {
+      title: "WalletoX",
+      subtitle: "Financial Intelligence",
+      description: "Monitors spending behavior to detect anomalies and forecast future expenses using Isolation Forest and Linear Regression models.",
+      focus: "Applied ML, behavioral data analysis",
+      techniques: "Unsupervised anomaly detection, regression forecasting",
+      github: "https://github.com/unnkarm/walletox",
+      demo: "https://walletox-j9ap33kwd5xvaa3eycwcli.streamlit.app/",
     },
   ];
 
@@ -184,9 +214,69 @@ export default function Projects() {
           ))}
         </FadeInStagger>
 
+        {/* Compact applied-ML projects */}
+        <div className="mt-20 border-t border-neutral-200 pt-12">
+          <FadeIn className="mb-8">
+            <div className="flex flex-col gap-2">
+              <span className="text-[10px] font-extrabold tracking-[0.2em] text-blue-600 uppercase">
+                Smaller builds, focused experiments
+              </span>
+              <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-black">
+                Mini <span className="font-serif italic font-normal text-blue-600">Projects</span>
+              </h3>
+            </div>
+          </FadeIn>
+
+          <FadeInStagger className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {miniProjects.map((project) => (
+              <FadeInStaggerItem key={project.title}>
+                <article className="h-full flex flex-col gap-5 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm hover:border-blue-200 hover:shadow-md transition-all duration-300">
+                  <div>
+                    <h4 className="text-base font-bold tracking-tight text-black">{project.title}</h4>
+                    <p className="mt-1 text-xs font-bold text-blue-600">{project.subtitle}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-neutral-500">{project.description}</p>
+                  </div>
+
+                  <div className="mt-auto space-y-2 border-t border-neutral-100 pt-4 text-[10px] leading-relaxed">
+                    <p>
+                      <strong className="font-extrabold uppercase tracking-wider text-neutral-400">Focus: </strong>
+                      <span className="font-semibold text-neutral-700">{project.focus}</span>
+                    </p>
+                    <p>
+                      <strong className="font-extrabold uppercase tracking-wider text-neutral-400">Techniques: </strong>
+                      <span className="font-semibold text-neutral-700">{project.techniques}</span>
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-4 text-xs">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-bold text-neutral-800 hover:text-blue-600 transition-colors"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-bold text-blue-600 hover:text-blue-800 transition-colors"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Live Project</span>
+                    </a>
+                  </div>
+                </article>
+              </FadeInStaggerItem>
+            ))}
+          </FadeInStagger>
+        </div>
+
         {/* Footer notice under projects */}
         <FadeIn className="text-center mt-16">
-          <p className="text-sm font-semibold text-neutral-400">
+          <p className="text-base md:text-lg font-semibold text-neutral-400">
             Follow <a href="https://github.com/unnkarm" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700 hover:underline">GitHub</a> for more projects and collaborations
           </p>
         </FadeIn>
