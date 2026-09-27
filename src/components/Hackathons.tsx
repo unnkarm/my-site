@@ -56,7 +56,6 @@ export default function Hackathons() {
         "React.js",
         "Machine Learning (ML)",
         "Vision-Language Models (VLM)",
-        "Node.js & Express",
       ],
       offerLetterUrl: "#",
     },
@@ -298,20 +297,21 @@ export default function Hackathons() {
 
               {/* Hackathons Entrypoint Portal Card */}
               <FadeIn delay={0.15}>
-                <div className="relative rounded-2xl bg-gradient-to-b from-neutral-900 via-neutral-900 to-black text-white p-7 md:p-8 overflow-hidden shadow-xl border border-neutral-800">
+                <div className="relative rounded-2xl bg-gradient-to-br from-neutral-900 via-neutral-950 to-black text-white p-7 md:p-8 overflow-hidden shadow-xl border border-neutral-800">
+                  <div aria-hidden="true" className="absolute left-0 top-8 bottom-8 w-1 bg-red-600" />
                   {/* Subtle track background styling */}
-                  <div className="absolute right-0 top-0 bottom-0 w-32 md:w-48 opacity-15 pointer-events-none select-none overflow-hidden">
-                    <div className="w-full h-full border-r-4 border-dashed border-white" />
+                  <div aria-hidden="true" className="absolute right-0 top-0 bottom-0 w-24 md:w-36 opacity-15 pointer-events-none select-none overflow-hidden">
+                    <div className="absolute inset-y-0 right-5 md:right-8 w-10 border-x-4 border-white/70 bg-neutral-800/60" />
+                    <div className="absolute inset-y-0 right-[3.15rem] md:right-[4.15rem] border-l-2 border-dashed border-white" />
                   </div>
 
                   {/* Accent header */}
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-5 items-center space-x-1">
-                        <div className="w-1.5 h-full bg-red-500 rounded-full" />
-                        <div className="w-1.5 h-full bg-yellow-400 rounded-full" />
-                        <div className="w-1.5 h-full bg-blue-500 rounded-full" />
-                        <div className="w-1.5 h-full bg-white rounded-full" />
+                      <div aria-hidden="true" className="flex items-center gap-1 rounded-full border border-neutral-700 bg-black/70 px-2 py-1">
+                        {Array.from({ length: 5 }, (_, index) => (
+                          <span key={index} className="size-2 rounded-full bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.65)]" />
+                        ))}
                       </div>
                       <span className="text-xs font-mono font-bold tracking-widest uppercase text-neutral-400 ml-2">
                         HACKATHON SHOWCASE &bull; 2025-2026
@@ -332,7 +332,7 @@ export default function Hackathons() {
                   {/* Entrypoint CTA Action Button */}
                   <motion.button
                     onClick={toggleShowcase}
-                    className="w-full py-4 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white font-bold text-sm tracking-wider uppercase transition-all duration-200 flex items-center justify-between shadow-lg shadow-blue-900/30 group cursor-pointer"
+                    className="w-full py-4 px-6 rounded-xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-bold text-sm tracking-wider uppercase transition-all duration-200 flex items-center justify-between shadow-lg shadow-red-950/40 group cursor-pointer"
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
                   >
@@ -344,7 +344,7 @@ export default function Hackathons() {
                           : "Enter Full Hackathon Showcase & Certificates"}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-semibold opacity-90 group-hover:translate-y-0.5 transition-transform">
+                    <div className="flex items-center gap-1.5 text-xs font-sans font-bold tracking-wide opacity-90 group-hover:translate-y-0.5 transition-transform">
                       <span>{isShowcaseOpen ? "Collapse ↑" : "View All (8)"}</span>
                       {isShowcaseOpen ? (
                         <ArrowUp className="w-4 h-4" />
@@ -437,10 +437,14 @@ export default function Hackathons() {
                 </div>
               </FadeIn>
 
-              {/* Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Circuit route with each event as a race stop */}
+              <div className="relative">
+                <div aria-hidden="true" className="absolute inset-y-0 left-[1.125rem] md:left-1/2 -translate-x-1/2 w-6 md:w-10 rounded-full bg-neutral-900 border-x-2 md:border-x-4 border-neutral-700">
+                  <div className="absolute inset-y-2 left-1/2 -translate-x-1/2 border-l-2 border-dashed border-white/70" />
+                </div>
+                <div className="relative space-y-6 md:space-y-0">
                 <AnimatePresence mode="popLayout">
-                  {filteredHackathons.map((hack) => (
+                  {filteredHackathons.map((hack, index) => (
                     <motion.div
                       key={hack.id}
                       layout
@@ -448,34 +452,44 @@ export default function Hackathons() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.25 }}
-                      className="bg-white rounded-2xl p-6 border border-neutral-200/80 shadow-xs hover:shadow-md hover:border-blue-200 transition-all duration-300 flex flex-col justify-between group"
+                      className="relative grid grid-cols-[3rem_minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)] items-center gap-x-3 md:gap-x-4 md:min-h-48"
                     >
-                      {/* Name & Year */}
-                      <div className="flex items-start justify-between gap-4 mb-6">
-                        <h4 className="text-lg font-bold text-black tracking-tight group-hover:text-blue-600 transition-colors">
-                          {hack.name}
-                        </h4>
-                        <span className="font-serif italic font-bold text-sm text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full shrink-0">
-                          {hack.year}
+                      <div className="col-start-1 row-start-1 md:col-start-2 flex justify-center z-10">
+                        <span className="flex size-10 md:size-12 items-center justify-center rounded-full border-4 border-white bg-red-600 text-white shadow-md">
+                          <span className="size-2 rounded-full bg-white" />
                         </span>
                       </div>
 
-                      {/* Certificate Action - Direct Drive Link */}
-                      <div className="pt-4 border-t border-neutral-100 flex items-center justify-end">
-                        <a
-                          href={hack.certificateUrl || "#"}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-neutral-900 hover:bg-blue-600 text-white text-xs font-bold tracking-wide transition-colors shadow-xs group/btn"
-                        >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>View Certificate</span>
-                          <ExternalLink className="w-3 h-3 text-neutral-400 group-hover/btn:text-white transition-colors" />
-                        </a>
+                      <div className={`col-start-2 row-start-1 ${index % 2 === 0 ? "md:col-start-1" : "md:col-start-3"}`}>
+                        <div className="rounded-xl bg-white p-5 md:p-6 border border-neutral-200/80 shadow-xs hover:shadow-md hover:border-blue-200 transition-all duration-300 group">
+                          <div className="flex items-start justify-between gap-4 mb-4">
+                            <div>
+                              <h4 className="text-lg font-bold text-black tracking-tight group-hover:text-blue-600 transition-colors">
+                                {hack.name}
+                              </h4>
+                            </div>
+                            <span className="font-serif italic font-bold text-sm text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full shrink-0">
+                              {hack.year}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between gap-3 pt-4 border-t border-neutral-100">
+                            <a
+                              href={hack.certificateUrl || "#"}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-blue-600 text-white text-xs font-bold tracking-wide transition-colors shadow-xs group/btn"
+                            >
+                              <FileText className="w-3.5 h-3.5" />
+                              <span>Certificate</span>
+                              <ExternalLink className="w-3 h-3 text-neutral-400 group-hover/btn:text-white transition-colors" />
+                            </a>
+                          </div>
+                        </div>
                       </div>
                     </motion.div>
                   ))}
                 </AnimatePresence>
+                </div>
               </div>
 
               {/* Bottom Minimize Button */}

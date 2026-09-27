@@ -36,7 +36,6 @@ export default function Timeline() {
       details: [
         "Built responsive frontend UI and components using React and modern styling.",
         "Contributed to Machine Learning (ML) features and Vision-Language Model (VLM) integration workflows.",
-        "Integrated secure REST API endpoints with Node.js and Express.",
         "Improved application loading speed and client-side performance."
       ],
       icon: Briefcase,
