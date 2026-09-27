@@ -51,7 +51,7 @@ export interface Hackathon {
   marker: string; // 'flag', 'P2', 'P3', etc.
   category?: string;
   awardOrRank?: string;
-  certificateUrl?: string;
+  certificateDriveUrl?: string;
   certificateDetails?: {
     issuer?: string;
     issueDate?: string;

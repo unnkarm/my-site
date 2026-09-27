@@ -57,7 +57,7 @@ export default function Hackathons() {
         "Machine Learning (ML)",
         "Vision-Language Models (VLM)",
       ],
-      offerLetterUrl: "#",
+      offerLetterUrl: "https://drive.google.com/file/d/1H7ggmifQBbgKNAIz3pNAM4OYlTZuSqFz/view?usp=sharing",
     },
   ];
 
@@ -69,7 +69,7 @@ export default function Hackathons() {
       marker: "flag",
       awardOrRank: "Checkered Finish",
       category: "Open Innovation & Rapid Dev",
-      certificateUrl: "#", // Replace with your Google Drive link for Fear to Flow
+      certificateDriveUrl: "https://drive.google.com/file/d/1RYVzzOYHScKC_ySa1JZITdRdPC8xXElt/view?usp=sharing", // Add the Google Drive link for Fear to Flow
       certificateDetails: {
         issuer: "Developers Guild & Hackathon Committee",
         issueDate: "November 2025",
@@ -84,7 +84,7 @@ export default function Hackathons() {
       marker: "P2",
       awardOrRank: "National Finalist",
       category: "Public Sector & Governance AI",
-      certificateUrl: "#", // Replace with your Google Drive link for SIH '25
+      certificateDriveUrl: "https://drive.google.com/file/d/1FQwJvEANaa32-NmXSmv1wl9oMTkfZCAX/view?usp=sharing", // Add the Google Drive link for SIH '25
       certificateDetails: {
         issuer: "Ministry of Education & AICTE, Govt. of India",
         issueDate: "December 2025",
@@ -99,7 +99,7 @@ export default function Hackathons() {
       marker: "P3",
       awardOrRank: "Podium P3 Recognition",
       category: "EdTech & Intelligent Learning",
-      certificateUrl: "#", // Replace with your Google Drive link for Educathon
+      certificateDriveUrl: "https://drive.google.com/file/d/1d1Scpuaf8OJTyOlRF7qB1fkhEb5mG7g2/view?usp=sharing", // Add the Google Drive link for Educathon
       certificateDetails: {
         issuer: "Educational Technology Consortium",
         issueDate: "October 2025",
@@ -114,7 +114,7 @@ export default function Hackathons() {
       marker: "P4",
       awardOrRank: "Innovation Track Finalist",
       category: "Software & Systems Design",
-      certificateUrl: "#", // Replace with your Google Drive link for Impetus
+      certificateDriveUrl: "https://drive.google.com/file/d/1dWJ65lEsgyJqebBNuej-aR7agSpIMIcZ/view?usp=sharing", // Add the Google Drive link for Impetus
       certificateDetails: {
         issuer: "Tech Innovation Summit",
         issueDate: "January 2026",
@@ -129,7 +129,7 @@ export default function Hackathons() {
       marker: "P5",
       awardOrRank: "36h Hackathon Finalist",
       category: "Full-Stack & Emerging Tech",
-      certificateUrl: "#", // Replace with your Google Drive link for Diversion
+      certificateDriveUrl: "https://drive.google.com/file/d/1wZF0YgecMjWGIzIS0l_PoX5K73cTqUUI/view?usp=sharing", // Add the Google Drive link for Diversion
       certificateDetails: {
         issuer: "ACM Student Chapter",
         issueDate: "February 2026",
@@ -144,7 +144,7 @@ export default function Hackathons() {
       marker: "flag",
       awardOrRank: "Global Goals Contender",
       category: "UN Sustainable Development",
-      certificateUrl: "#", // Replace with your Google Drive link for Solution Challenge
+      certificateDriveUrl: "https://drive.google.com/file/d/17OFka3M9noDZbLmtvnsmEElbXNUHKscm/view?usp=sharing", // Add the Google Drive link for Solution Challenge
       certificateDetails: {
         issuer: "Google Developer Student Clubs",
         issueDate: "February 2026",
@@ -159,7 +159,7 @@ export default function Hackathons() {
       marker: "P7",
       awardOrRank: "National Space Tech Track",
       category: "Aerospace & Geospatial AI",
-      certificateUrl: "#", // Replace with your Google Drive link for Bharatiya Antariksh Hackathon
+      certificateDriveUrl: "https://drive.google.com/file/d/1YIL17w-QJsZgbefczrpmPk7T3AeLLPul/view?usp=sharing", // Add the Google Drive link for Bharatiya Antariksh Hackathon
       certificateDetails: {
         issuer: "ISRO / National Space Hackathon Committee",
         issueDate: "2026",
@@ -169,12 +169,27 @@ export default function Hackathons() {
     },
     {
       id: "hack-8",
+      name: "Breakpoint Hackathon 2026",
+      year: "2026",
+      marker: "P8",
+      awardOrRank: "National Space Tech Track",
+      category: "Aerospace & Geospatial AI",
+      certificateDriveUrl: "https://drive.google.com/file/d/1ps4coo9CanrPibhAwKourVQVqmv-e5QL/view?usp=sharing", // Add the Google Drive link for Bharatiya Antariksh Hackathon
+      certificateDetails: {
+        issuer: "ISRO / National Space Hackathon Committee",
+        issueDate: "2026",
+        credentialId: "BAH26-SPC-7210",
+        skills: ["Satellite Data Analytics", "Computer Vision", "Python"],
+      },
+    },
+    {
+      id: "hack-9",
       name: "IEM Hacks 4.0",
       year: "2026",
       marker: "P8",
       awardOrRank: "Multi-Track Finalist",
       category: "Collaborative Web Engineering",
-      certificateUrl: "#", // Replace with your Google Drive link for IEM Hacks 4.0
+      certificateDriveUrl: "https://drive.google.com/file/d/1CI2YgS6fIOB7qsdia-BQ0Z0vWnqtzGPc/view?usp=sharing", // Add the Google Drive link for IEM Hacks 4.0
       certificateDetails: {
         issuer: "IEM Developer Society",
         issueDate: "2026",
@@ -345,7 +360,7 @@ export default function Hackathons() {
                       </span>
                     </div>
                     <div className="flex items-center gap-1.5 text-xs font-sans font-bold tracking-wide opacity-90 group-hover:translate-y-0.5 transition-transform">
-                      <span>{isShowcaseOpen ? "Collapse ↑" : "View All (8)"}</span>
+                      <span>{isShowcaseOpen ? "Collapse ↑" : "View All"}</span>
                       {isShowcaseOpen ? (
                         <ArrowUp className="w-4 h-4" />
                       ) : (
@@ -473,16 +488,23 @@ export default function Hackathons() {
                             </span>
                           </div>
                           <div className="flex items-center justify-between gap-3 pt-4 border-t border-neutral-100">
-                            <a
-                              href={hack.certificateUrl || "#"}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-blue-600 text-white text-xs font-bold tracking-wide transition-colors shadow-xs group/btn"
-                            >
-                              <FileText className="w-3.5 h-3.5" />
-                              <span>Certificate</span>
-                              <ExternalLink className="w-3 h-3 text-neutral-400 group-hover/btn:text-white transition-colors" />
-                            </a>
+                              {hack.certificateDriveUrl ? (
+                                <a
+                                  href={hack.certificateDriveUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-blue-600 text-white text-xs font-bold tracking-wide transition-colors shadow-xs group/btn"
+                                >
+                                  <FileText className="w-3.5 h-3.5" />
+                                  <span>Open Drive Certificate</span>
+                                  <ExternalLink className="w-3 h-3 text-neutral-400 group-hover/btn:text-white transition-colors" />
+                                </a>
+                              ) : (
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-100 text-neutral-400 text-xs font-bold tracking-wide">
+                                  <FileText className="w-3.5 h-3.5" />
+                                  <span>Drive link coming soon</span>
+                                </span>
+                              )}
                           </div>
                         </div>
                       </div>
