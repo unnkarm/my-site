@@ -38,7 +38,7 @@ export default function About() {
                 backends. 
               </p>
               <p className="text-base text-neutral-500 font-medium leading-relaxed mt-4">
-                Lately, I've been exploring LLM engineering, agentic systems, and applying AI to sports analytics. 
+                Lately, I've been exploring LLM engineering, agentic systems, and applying AI to different domains. 
                 I thrive on turning challenging ideas into working, highly polished, deployable products.
               </p>
             </FadeIn>
