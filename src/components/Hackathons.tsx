@@ -312,63 +312,72 @@ export default function Hackathons() {
 
               {/* Hackathons Entrypoint Portal Card */}
               <FadeIn delay={0.15}>
-                <div className="relative rounded-2xl bg-gradient-to-br from-neutral-900 via-neutral-950 to-black text-white p-7 md:p-8 overflow-hidden shadow-xl border border-neutral-800">
-                  <div aria-hidden="true" className="absolute left-0 top-8 bottom-8 w-1 bg-red-600" />
-                  {/* Subtle track background styling */}
-                  <div aria-hidden="true" className="absolute right-0 top-0 bottom-0 w-24 md:w-36 opacity-15 pointer-events-none select-none overflow-hidden">
-                    <div className="absolute inset-y-0 right-5 md:right-8 w-10 border-x-4 border-white/70 bg-neutral-800/60" />
-                    <div className="absolute inset-y-0 right-[3.15rem] md:right-[4.15rem] border-l-2 border-dashed border-white" />
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="relative overflow-hidden rounded-[1.4rem] border border-neutral-800 bg-[#0b0d11] px-5 py-5 md:px-7 md:py-6 shadow-[0_20px_60px_rgba(0,0,0,0.16)]"
+                >
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.06),transparent_38%)]" />
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-blue-500" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-20 md:w-28 opacity-20">
+                    <div className="absolute inset-y-0 right-6 w-10 border-x-[3px] border-white/70 bg-neutral-800/80" />
+                    <div className="absolute inset-y-0 right-[3.7rem] border-l-[2px] border-dashed border-white/75" />
                   </div>
 
-                  {/* Accent header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-2">
-                      <div aria-hidden="true" className="flex items-center gap-1 rounded-full border border-neutral-700 bg-black/70 px-2 py-1">
-                        {Array.from({ length: 5 }, (_, index) => (
-                          <span key={index} className="size-2 rounded-full bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.65)]" />
-                        ))}
-                      </div>
-                      <span className="text-xs font-mono font-bold tracking-widest uppercase text-neutral-400 ml-2">
-                        HACKATHON SHOWCASE &bull; 2025-2026
-                      </span>
+                  <div className="relative flex items-center gap-3 pb-5">
+                    <div aria-hidden="true" className="flex items-center gap-2 rounded-full border border-neutral-700 bg-black/60 px-2 py-1.5 shadow-inner shadow-blue-950/30">
+                      {Array.from({ length: 3 }, (_, index) => (
+                        <span
+                          key={index}
+                          className="h-3.2 w-3.2 rounded-full bg-[#4d9bff]"
+                        />
+                      ))}
                     </div>
+                    <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-neutral-400">
+                      Hackathon Showcase • 2025-2026
+                    </span>
                   </div>
 
-                  {/* Portal Headline */}
-                  <div className="mb-6">
-                    <h4 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white mb-2">
+                  <div className="relative mb-5 max-w-[42rem]">
+                    <h4 className="text-[1.7rem] md:text-[2.05rem] md:leading-[1.08] font-black tracking-[-0.06em] text-white">
                       Competitive Hackathons &amp; Sprints
                     </h4>
-                    <p className="text-neutral-400 text-xs md:text-sm font-medium leading-relaxed max-w-lg">
-                      Tackled real-world engineering problem statements, intensive hackathons, and rapid product development sprints. Explore event details, submissions, and verified certificates below.
+                    <p className="mt-3 max-w-[34rem] text-[11px] md:text-[12px] leading-relaxed text-neutral-400">
+                      Tackled real-world engineering problem statements, intensive hackathons,
+                      and rapid product development sprints. Explore event details,
+                      submissions, and verified certificates below.
                     </p>
                   </div>
 
-                  {/* Entrypoint CTA Action Button */}
                   <motion.button
                     onClick={toggleShowcase}
-                    className="w-full py-4 px-6 rounded-xl bg-red-600 hover:bg-red-500 active:scale-[0.99] text-white font-bold text-sm tracking-wider uppercase transition-all duration-200 flex items-center justify-between shadow-lg shadow-red-950/40 group cursor-pointer"
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.98 }}
+                    className="relative w-full overflow-hidden rounded-xl bg-[#2563eb] px-4 py-3.5 text-left text-white transition-all duration-200 hover:bg-[#2f6ae8] active:scale-[0.995]"
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.996 }}
                   >
-                    <div className="flex items-center gap-2.5">
-                      <Award className="w-5 h-5 text-white" />
-                      <span>
-                        {isShowcaseOpen
-                          ? "Minimize Hackathon Showcase"
-                          : "Enter Full Hackathon Showcase & Certificates"}
+                    <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.13),transparent_34%,transparent_66%,rgba(255,255,255,0.08))]" />
+                    <span className="relative flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-[0.12em] md:text-xs">
+                      <span className="flex items-center gap-3">
+                        <Award className="h-4 w-4 md:h-5 md:w-5" />
+                        <span>
+                          {isShowcaseOpen
+                            ? "Minimize Hackathon Showcase"
+                            : "Enter Full Hackathon Showcase & Certificates"}
+                        </span>
                       </span>
-                    </div>
-                    <div className="flex items-center gap-1.5 text-xs font-sans font-bold tracking-wide opacity-90 group-hover:translate-y-0.5 transition-transform">
-                      <span>{isShowcaseOpen ? "Collapse ↑" : "View All"}</span>
-                      {isShowcaseOpen ? (
-                        <ArrowUp className="w-4 h-4" />
-                      ) : (
-                        <ArrowDown className="w-4 h-4" />
-                      )}
-                    </div>
+
+                      <span className="inline-flex items-center gap-2 text-[0.7rem] md:text-[0.8rem] font-bold uppercase tracking-[0.14em]">
+                        <span>{isShowcaseOpen ? "Collapse" : "View All"}</span>
+                        {isShowcaseOpen ? (
+                          <ArrowUp className="h-4 w-4" />
+                        ) : (
+                          <ArrowDown className="h-4 w-4" />
+                        )}
+                      </span>
+                    </span>
                   </motion.button>
-                </div>
+                </motion.div>
               </FadeIn>
             </div>
 

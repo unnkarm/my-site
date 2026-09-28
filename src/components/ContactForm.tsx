@@ -85,6 +85,21 @@ export default function ContactForm() {
 
           {/* Form fields */}
           <div className="md:col-span-8">
+            <div className="mb-6 rounded-2xl border border-blue-100 bg-blue-50/80 p-5">
+              <div className="text-[9px] font-extrabold uppercase tracking-[0.18em] text-blue-700 mb-2">
+                Resume / CV
+              </div>
+              <p className="text-sm text-neutral-600 leading-relaxed">
+                Available on request for internships, collaborations, and opportunities.
+              </p>
+              <a
+                href="mailto:unnitakarmakar2005@gmail.com?subject=Resume%20Request"
+                className="mt-3 inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-blue-700"
+              >
+                Request Resume
+              </a>
+            </div>
+
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Name */}

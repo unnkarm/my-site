@@ -22,6 +22,12 @@ export default function Footer() {
       icon: <Linkedin className="w-4 h-4 text-blue-400" />,
     },
     {
+      name: "Resume",
+      href: "https://drive.google.com/file/d/1uJ0ngCiKVFoCN3MQLctnShk4kgBuFAlv/view?usp=sharing",
+      handle: "Drive Link",
+      icon: <FileText className="w-4 h-4 text-cyan-400" />,
+    },
+    {
       name: "Gmail",
       href: "mailto:unnitakarmakar2005@gmail.com",
       handle: "Email Me",
@@ -56,15 +62,9 @@ export default function Footer() {
                 Let's talk
               </h3>
               <p className="text-neutral-400 font-medium text-sm md:text-base max-w-sm leading-relaxed mb-4">
-                Have a sports analytics concept, machine learning idea, or position you'd like to collaborate on? Let's connect!
+                Have a machine learning idea or position you'd like to collaborate on? Let's connect!
               </p>
-              <a
-                href="mailto:unnitakarmakar2005@gmail.com"
-                className="inline-flex items-center gap-2.5 px-6 py-3 bg-white text-black border border-white rounded-full font-bold text-xs tracking-wider uppercase hover:bg-neutral-100 active:scale-95 transition-all duration-200 cursor-pointer"
-              >
-                <Mail className="w-4 h-4" />
-                <span>Email Me</span>
-              </a>
+
             </FadeIn>
           </div>
 
