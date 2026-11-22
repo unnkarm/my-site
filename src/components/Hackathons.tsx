@@ -320,10 +320,6 @@ export default function Hackathons() {
                 >
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.06),transparent_38%)]" />
                   <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-blue-500" />
-                  <div className="pointer-events-none absolute inset-y-0 right-0 w-20 md:w-28 opacity-20">
-                    <div className="absolute inset-y-0 right-6 w-10 border-x-[3px] border-white/70 bg-neutral-800/80" />
-                    <div className="absolute inset-y-0 right-[3.7rem] border-l-[2px] border-dashed border-white/75" />
-                  </div>
 
                   <div className="relative flex items-center gap-3 pb-5">
                     <div aria-hidden="true" className="flex items-center gap-2 rounded-full border border-neutral-700 bg-black/60 px-2 py-1.5 shadow-inner shadow-blue-950/30">
@@ -340,7 +336,7 @@ export default function Hackathons() {
                   </div>
 
                   <div className="relative mb-5 max-w-[42rem]">
-                    <h4 className="text-[1.7rem] md:text-[2.05rem] md:leading-[1.08] font-black tracking-[-0.06em] text-white">
+                    <h4 className="font-serif text-[1.45rem] md:text-[1.75rem] md:leading-[1.12] font-normal italic tracking-[-0.03em] text-white">
                       Competitive Hackathons &amp; Sprints
                     </h4>
                     <p className="mt-3 max-w-[34rem] text-[11px] md:text-[12px] leading-relaxed text-neutral-400">
