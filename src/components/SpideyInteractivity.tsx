@@ -284,7 +284,7 @@ export default function SpideyInteractivity() {
               rotate: isHovering ? -8 : 0,
             }}
             transition={{ type: "spring", stiffness: 500, damping: 25 }}
-            className="fixed pointer-events-none z-50 overflow-visible hidden md:block"
+            className="fixed pointer-events-none z-[110] overflow-visible hidden md:block"
           >
             <svg
               width="22"

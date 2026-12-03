@@ -1,0 +1,89 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Temporary validation: project folders",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: animated folders",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: folder animation fix",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: project screenshots",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: screenshot paths",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: project popout dialog",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: single project previews",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: full screenshot fit",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: natural screenshot frame",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: glass project cards",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: hover peek preview",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Temporary validation: screenshot hover popout",
+			"type": "shell",
+			"command": "npm run lint; if ($?) { npm run build }",
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
