@@ -636,6 +636,7 @@ const miniProjects: Project[] = [
       "Shadow DOM",
       "Local storage",
     ],
+    github: "https://github.com/unnkarm/gitnoteX.git",
     image: "/images/projects/gitnote.svg",
   },
 ];
