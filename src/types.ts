@@ -6,9 +6,13 @@
 export interface Project {
   id: string;
   title: string;
-  date: string;
+  tagline?: string;
+  status?: string;
+  role: string;
+  date?: string;
   problem: string;
   solution: string;
+  details?: { label: string; value: string }[];
   tech: string[];
   github?: string;
   demo?: string;

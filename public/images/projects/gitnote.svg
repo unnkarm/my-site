@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17181D"/>
+      <stop offset="1" stop-color="#090A0D"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#E1E4EA" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <text x="100" y="126" fill="#AEBBD0" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">LOCAL-FIRST DEVELOPER NOTES</text>
+  <text x="92" y="286" fill="#F4F5F7" font-family="Arial,sans-serif" font-size="132" font-weight="800" letter-spacing="-8">GitNote</text>
+  <text x="104" y="352" fill="#A7ABB4" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">PRIVATE NOTES, ATTACHED TO CODE LINES</text>
+  <text x="105" y="481" fill="#E6E8ED" font-family="Arial,sans-serif" font-size="20" font-weight="700">GITHUB FILE VIEW</text>
+  <text x="105" y="520" fill="#969BA5" font-family="Arial,sans-serif" font-size="17">Annotate, search, and return to saved lines</text>
+  <text x="105" y="579" fill="#E6E8ED" font-family="Arial,sans-serif" font-size="20" font-weight="700">VS CODE WORKSPACE</text>
+  <text x="105" y="618" fill="#969BA5" font-family="Arial,sans-serif" font-size="17">Decorations, hovers, sidebar, and local state</text>
+  <rect x="854" y="203" width="594" height="483" rx="22" fill="#12151A" stroke="#9AA9C1" stroke-opacity=".28"/>
+  <rect x="854" y="203" width="594" height="49" rx="22" fill="#20242B"/>
+  <path d="M854 230v22h594v-22" fill="#20242B"/>
+  <circle cx="884" cy="227" r="6" fill="#8390A3"/>
+  <circle cx="906" cy="227" r="6" fill="#8390A3" fill-opacity=".65"/>
+  <circle cx="928" cy="227" r="6" fill="#8390A3" fill-opacity=".4"/>
+  <text x="895" y="305" fill="#727E90" font-family="monospace" font-size="17">18</text>
+  <text x="930" y="305" fill="#AFC6E5" font-family="monospace" font-size="18">function</text>
+  <text x="1023" y="305" fill="#D6DCE5" font-family="monospace" font-size="18">loadProject</text>
+  <text x="1149" y="305" fill="#C9D0DA" font-family="monospace" font-size="18">() {</text>
+  <text x="895" y="351" fill="#727E90" font-family="monospace" font-size="17">19</text>
+  <text x="930" y="351" fill="#BEC5D0" font-family="monospace" font-size="18">  const</text>
+  <text x="1001" y="351" fill="#D6DCE5" font-family="monospace" font-size="18">config = readConfig();</text>
+  <rect x="880" y="369" width="540" height="42" rx="7" fill="#8B7440" fill-opacity=".18"/>
+  <text x="895" y="398" fill="#727E90" font-family="monospace" font-size="17">20</text>
+  <text x="930" y="398" fill="#BEC5D0" font-family="monospace" font-size="18">  return</text>
+  <text x="1007" y="398" fill="#D6DCE5" font-family="monospace" font-size="18">connect(config);</text>
+  <rect x="1111" y="352" width="288" height="121" rx="12" fill="#272A30" stroke="#D8BC76" stroke-opacity=".5"/>
+  <path d="m1132 377 8 8 15-17" stroke="#D8BC76" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1168" y="383" fill="#E4D7B3" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">PRIVATE NOTE</text>
+  <text x="1132" y="420" fill="#C4C8D0" font-family="Arial,sans-serif" font-size="14">Config is loaded once per</text>
+  <text x="1132" y="443" fill="#C4C8D0" font-family="Arial,sans-serif" font-size="14">workspace; check the cache.</text>
+  <text x="895" y="471" fill="#727E90" font-family="monospace" font-size="17">21</text>
+  <text x="930" y="471" fill="#C9D0DA" font-family="monospace" font-size="18">}</text>
+  <rect x="883" y="530" width="536" height="1" fill="#FFFFFF" fill-opacity=".08"/>
+  <text x="895" y="572" fill="#9EA7B5" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">GITHUB EXTENSION</text>
+  <text x="1172" y="572" fill="#9EA7B5" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">VS CODE</text>
+  <text x="895" y="625" fill="#777F8B" font-family="Arial,sans-serif" font-size="13">Local storage only  /  No account  /  No backend</text>
+</svg>

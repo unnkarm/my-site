@@ -126,14 +126,14 @@ export default function Footer() {
         <FadeIn delay={0.1}>
           <div className="w-full overflow-visible flex justify-center my-16 md:my-20">
             <motion.div
-              className="text-[9vw] font-bold text-center tracking-tighter leading-none select-none text-white/5 whitespace-nowrap cursor-default inline-block"
+              className="text-[9vw] font-bold text-center tracking-tighter leading-none select-none text-white/20 whitespace-nowrap cursor-default inline-block"
               animate={{
                 y: [0, -10, 0],
                 rotate: [0, 0.5, -0.5, 0],
               }}
               whileHover={{
                 scale: 1.05,
-                color: "rgba(255, 255, 255, 0.08)",
+                color: "rgba(255, 255, 255, 0.28)",
                 transition: { type: "spring", stiffness: 300, damping: 20 },
               }}
               transition={{
@@ -149,7 +149,7 @@ export default function Footer() {
                 },
               }}
             >
-              UNNITA <span className="font-serif italic font-normal text-rose-500/20">Karmakar</span>
+              UNNITA <span className="font-serif italic font-normal text-rose-400/60">Karmakar</span>
             </motion.div>
           </div>
         </FadeIn>

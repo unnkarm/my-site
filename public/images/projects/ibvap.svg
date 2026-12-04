@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="1520" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17191B"/>
+      <stop offset="1" stop-color="#090B0D"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" stroke="#E4E5E5" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <text x="100" y="126" fill="#C5C9CB" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">LOCAL VIDEO ANALYTICS CONSOLE</text>
+  <text x="92" y="286" fill="#F2F3F4" font-family="Arial,sans-serif" font-size="124" font-weight="800" letter-spacing="-8">IBVAP</text>
+  <text x="104" y="352" fill="#A2A8AA" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">DETECT  /  TRACK  /  ALERT</text>
+  <text x="105" y="481" fill="#E5E7E8" font-family="Arial,sans-serif" font-size="20" font-weight="700">CAMERA &amp; VIDEO SOURCES</text>
+  <text x="105" y="520" fill="#979FA2" font-family="Arial,sans-serif" font-size="17">Local footage, webcam, and RTSP workflows</text>
+  <text x="105" y="579" fill="#E5E7E8" font-family="Arial,sans-serif" font-size="20" font-weight="700">OPERATOR EVENT REVIEW</text>
+  <text x="105" y="618" fill="#979FA2" font-family="Arial,sans-serif" font-size="17">Tracking, zones, and alert snapshots</text>
+  <rect x="866" y="206" width="588" height="467" rx="24" fill="#15191B" stroke="#B7C0C2" stroke-opacity=".27"/>
+  <rect x="893" y="233" width="534" height="322" rx="14" fill="#20282A"/>
+  <path d="M925 495c58-93 95-76 147-98 59-25 91-118 154-98 61 19 75 84 131 68 27-8 43-34 70-76" stroke="#B8C6C7" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="1020" y="325" width="91" height="149" rx="4" stroke="#D6AA81" stroke-width="3"/>
+  <path d="M1020 347h91m-91 102h91" stroke="#D6AA81" stroke-opacity=".7" stroke-width="2"/>
+  <rect x="1233" y="298" width="113" height="189" rx="4" stroke="#A8C6B3" stroke-width="3"/>
+  <path d="M1233 322h113m-113 142h113" stroke="#A8C6B3" stroke-opacity=".7" stroke-width="2"/>
+  <circle cx="1361" cy="256" r="7" fill="#C88778"/>
+  <text x="1380" y="261" fill="#C7CDCE" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2">LOCAL</text>
+  <rect x="893" y="579" width="534" height="64" rx="12" fill="#20282A"/>
+  <circle cx="921" cy="611" r="6" fill="#D6AA81"/>
+  <text x="939" y="617" fill="#CFD3D4" font-family="Arial,sans-serif" font-size="14">Event detected</text>
+  <text x="1283" y="617" fill="#9CA5A8" font-family="Arial,sans-serif" font-size="13">00:12:34</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14201D"/>
+      <stop offset="1" stop-color="#080F10"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#D5E6D6" stroke-opacity=".04"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <text x="100" y="126" fill="#A9D1A8" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">SATELLITE IMAGERY INTELLIGENCE</text>
+  <text x="92" y="286" fill="#F1F4EE" font-family="Arial,sans-serif" font-size="126" font-weight="800" letter-spacing="-8">TERREX</text>
+  <text x="104" y="352" fill="#A2B0A3" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">SEARCH  /  COMPARE  /  UNDERSTAND CHANGE</text>
+  <text x="105" y="481" fill="#E1E9DD" font-family="Arial,sans-serif" font-size="20" font-weight="700">MULTI-TEMPORAL SCENES</text>
+  <text x="105" y="520" fill="#8C9C91" font-family="Arial,sans-serif" font-size="17">Offline-first geospatial analysis workflows</text>
+  <text x="105" y="579" fill="#E1E9DD" font-family="Arial,sans-serif" font-size="20" font-weight="700">CHANGE EVIDENCE</text>
+  <text x="105" y="618" fill="#8C9C91" font-family="Arial,sans-serif" font-size="17">Imagery provenance and analyst review</text>
+  <rect x="870" y="201" width="570" height="500" rx="26" fill="#15231F" stroke="#B1D7A7" stroke-opacity=".24"/>
+  <path d="M904 450 1152 231l248 219v204H904V450Z" fill="#9DBD79" fill-opacity=".08" stroke="#A7CB91" stroke-opacity=".42" stroke-width="2"/>
+  <path d="m904 450 248 205 248-205M1152 231v424M904 552h496M1004 363l148 120 148-120" stroke="#A7CB91" stroke-opacity=".36" stroke-width="2"/>
+  <path d="M963 533c78-62 118 39 186-6s100 24 181-50" stroke="#C4E285" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="963" cy="533" r="8" fill="#D2E99C"/>
+  <circle cx="1149" cy="527" r="8" fill="#D2E99C"/>
+  <circle cx="1330" cy="477" r="8" fill="#D2E99C"/>
+  <rect x="1127" y="213" width="230" height="50" rx="10" fill="#DDE8CF"/>
+  <text x="1147" y="245" fill="#26372C" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2">CHANGE REVIEW</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="90" y1="10" x2="1510" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171316"/>
+      <stop offset="1" stop-color="#09090C"/>
+    </linearGradient>
+    <linearGradient id="track" x1="890" y1="180" x2="1440" y2="745" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF795D"/>
+      <stop offset="1" stop-color="#E1273B"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#F2DAD6" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="glow" x="805" y="135" width="670" height="660" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <path d="M0 760h1600" stroke="#E93043" stroke-opacity=".35" stroke-width="3"/>
+  <text x="100" y="126" fill="#FF725F" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">FORMULA 1 VISUAL INTELLIGENCE</text>
+  <text x="91" y="283" fill="#F7F1F1" font-family="Arial,sans-serif" font-size="118" font-weight="800" letter-spacing="-8">APEXGRID</text>
+  <text x="101" y="349" fill="#AA9FA0" font-family="Arial,sans-serif" font-size="26" letter-spacing="2">DATA. STRATEGY. PADDOCK.</text>
+  <rect x="103" y="421" width="7" height="172" rx="3.5" fill="#F03B4B"/>
+  <text x="132" y="456" fill="#EFE6E6" font-family="Arial,sans-serif" font-size="20" font-weight="700">LIVE TELEMETRY</text>
+  <text x="132" y="492" fill="#8F8588" font-family="Arial,sans-serif" font-size="17">OpenF1 · FastF1 · Jolpica</text>
+  <text x="132" y="544" fill="#EFE6E6" font-family="Arial,sans-serif" font-size="20" font-weight="700">TYRE STRATEGY MODEL</text>
+  <text x="132" y="580" fill="#8F8588" font-family="Arial,sans-serif" font-size="17">Kalman-filter degradation</text>
+  <g filter="url(#glow)" opacity=".55">
+    <path d="M913 609c80-9 85-121 194-111 109 10 105 93 204 45 63-31 34-104 4-135-31-32-106-22-108-92-2-58 64-93 145-76" stroke="#FF5D4C" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M913 609c80-9 85-121 194-111 109 10 105 93 204 45 63-31 34-104 4-135-31-32-106-22-108-92-2-58 64-93 145-76" stroke="#F7F1F1" stroke-opacity=".17" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M913 609c80-9 85-121 194-111 109 10 105 93 204 45 63-31 34-104 4-135-31-32-106-22-108-92-2-58 64-93 145-76" stroke="url(#track)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="913" cy="609" r="13" fill="#F7F1F1"/>
+  <circle cx="1107" cy="498" r="13" fill="#F7F1F1"/>
+  <circle cx="1311" cy="543" r="13" fill="#F7F1F1"/>
+  <circle cx="1315" cy="408" r="13" fill="#F7F1F1"/>
+  <circle cx="1207" cy="316" r="13" fill="#F7F1F1"/>
+  <circle cx="1352" cy="240" r="13" fill="#F7F1F1"/>
+  <rect x="1044" y="685" width="293" height="3" rx="1.5" fill="#F0494D" fill-opacity=".65"/>
+  <text x="1046" y="723" fill="#B4A8A9" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">RACE ROOMS  /  COMMUNITY  /  INSIGHT</text>
+  <text x="1410" y="137" fill="#F45A55" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="4">01 / 26</text>
+</svg>

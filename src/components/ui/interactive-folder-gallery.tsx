@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type SyntheticEvent } from "react";
 import { motion } from "motion/react";
 import { createPortal } from "react-dom";
-import { ExternalLink, Github, FolderOpen, X } from "lucide-react";
+import { ExternalLink, Github, X } from "lucide-react";
 
 export interface ProjectFolderDetail {
   label: string;
@@ -12,6 +12,8 @@ export interface ProjectFolderDetail {
 
 export interface InteractiveFolderGalleryProps {
   folderName: string;
+  tagline?: string;
+  status?: string;
   image: string;
   fallbackImage?: string;
   summary: string;
@@ -21,11 +23,14 @@ export interface InteractiveFolderGalleryProps {
   collaboration?: string;
   github?: string;
   demo?: string;
+  technologyPreviewCount?: number;
   className?: string;
 }
 
 export function InteractiveFolderGallery({
   folderName,
+  tagline,
+  status,
   image,
   fallbackImage,
   summary,
@@ -35,6 +40,7 @@ export function InteractiveFolderGallery({
   collaboration,
   github,
   demo,
+  technologyPreviewCount = 0,
   className,
 }: InteractiveFolderGalleryProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -73,7 +79,7 @@ export function InteractiveFolderGallery({
   }, [isOpen]);
 
   return (
-    <article className={`overflow-visible ${className || ""}`}>
+    <article className={`h-full ${className || ""}`}>
       <motion.button
         ref={triggerRef}
         type="button"
@@ -85,26 +91,23 @@ export function InteractiveFolderGallery({
         whileTap={{ scale: 0.99 }}
         variants={{
           rest: { y: 0 },
-          hover: { y: -4 },
+          hover: { y: 0 },
         }}
         transition={{ type: "spring", stiffness: 320, damping: 24 }}
-        className="group relative block w-full cursor-pointer overflow-visible rounded-2xl border border-white/20 bg-neutral-950 text-left shadow-lg transition-shadow hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="group relative block h-full w-full cursor-pointer overflow-visible rounded-xl border border-white/15 bg-neutral-950 text-left shadow-md transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
-        <div
-          className="relative w-full overflow-visible bg-neutral-950"
-          style={{ aspectRatio: previewAspectRatio }}
-        >
+        <div className="relative aspect-video w-full overflow-visible bg-neutral-950">
           <motion.div
-            className="absolute inset-0 z-0 overflow-hidden rounded-2xl bg-neutral-950 shadow-lg"
+            className="absolute inset-0 z-0 overflow-hidden rounded-xl bg-neutral-950 shadow-lg"
             variants={{
               rest: { y: 0, scale: 1, zIndex: 0 },
-              hover: { y: -14, scale: 1.025, zIndex: 10 },
+              hover: { y: -12, scale: 1.025, zIndex: 10 },
             }}
             transition={{ type: "spring", stiffness: 300, damping: 24 }}
           >
             <img
               src={previewImage}
-              alt={`${folderName} landing page`}
+              alt={`${folderName} project preview`}
               className="h-full w-full object-contain"
               loading="lazy"
               draggable={false}
@@ -115,29 +118,41 @@ export function InteractiveFolderGallery({
                 }
               }}
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10" />
-            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-[9px] font-bold uppercase tracking-widest text-white shadow-lg backdrop-blur-xl">
-              <FolderOpen className="h-3 w-3" />
-              Project folder
-            </span>
           </motion.div>
-          <motion.div
-            className="absolute inset-x-4 bottom-6 z-20 flex items-center justify-between gap-3 rounded-2xl border border-white/25 bg-white/15 px-4 py-3 text-white shadow-xl backdrop-blur-xl"
-          >
+        </div>
+        <div className="relative z-0 rounded-b-xl p-3.5 text-white sm:p-4">
+          <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h3 className="line-clamp-2 text-sm font-bold leading-tight sm:text-base">
+              <h3 className="truncate text-sm font-bold leading-tight sm:text-base">
                 {folderName}
               </h3>
-              {(year || collaboration) && (
-                <p className="mt-1 text-[10px] text-white/75">
-                  {[year, collaboration].filter(Boolean).join(" · ")}
+              {tagline && (
+                <p className="mt-1 line-clamp-1 text-xs text-white/60">
+                  {tagline}
                 </p>
               )}
             </div>
-            <span className="shrink-0 rounded-full border border-white/25 bg-white/20 px-3 py-1.5 text-[11px] font-bold text-white shadow-sm backdrop-blur-md transition-colors group-hover:bg-white/30">
-              Open
+            <span className="shrink-0 pt-0.5 text-[11px] font-semibold text-blue-300 transition-colors group-hover:text-blue-200">
+              Details
             </span>
-          </motion.div>
+          </div>
+          {(status || year || collaboration) && (
+            <p className="mt-2 truncate text-[10px] text-white/45">
+              {[status, year, collaboration].filter(Boolean).join(" · ")}
+            </p>
+          )}
+          {technologyPreviewCount > 0 && (
+            <div className="mt-2.5 flex flex-wrap gap-1">
+              {technologies.slice(0, technologyPreviewCount).map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[9px] font-medium text-white/55"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       </motion.button>
 
@@ -172,11 +187,7 @@ export function InteractiveFolderGallery({
               </button>
 
               <div>
-                <motion.a
-                  href={demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Open the ${folderName} website in a new tab`}
+                <motion.div
                   className={`relative block w-full overflow-hidden bg-neutral-950 ${
                     demo ? "cursor-pointer" : "cursor-default"
                   }`}
@@ -196,7 +207,16 @@ export function InteractiveFolderGallery({
                       }
                     }}
                   />
-                </motion.a>
+                  {demo && (
+                    <a
+                      href={demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open the ${folderName} website in a new tab`}
+                      className="absolute inset-0"
+                    />
+                  )}
+                </motion.div>
 
                 <div className="flex flex-col gap-5 p-5 sm:p-7">
                   <div>
@@ -209,6 +229,9 @@ export function InteractiveFolderGallery({
                     >
                       {folderName}
                     </h2>
+                    {tagline && (
+                      <p className="mt-1 text-sm text-white/65">{tagline}</p>
+                    )}
                     {(year || collaboration) && (
                       <p className="mt-1 text-xs text-white/50">
                         {[year, collaboration].filter(Boolean).join(" · ")}
