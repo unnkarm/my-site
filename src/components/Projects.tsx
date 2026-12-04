@@ -217,7 +217,7 @@ const mainProjects: Project[] = [
       {
         label: "Outputs & scope",
         value:
-          "The Python pipeline produces player ratings, rankings, CSV outputs, visualisations, and PDF reports; the Streamlit dashboard runs from the repository, with no hosted demo listed. The test suite contains 11 pytest cases. This is a transparent statistical system, not a predictive machine-learning model.",
+          "The Python pipeline produces player ratings, rankings, CSV outputs, visualisations, and PDF reports. The hosted Streamlit demo runs on demo data; the test suite contains 11 pytest cases. This is a transparent statistical system, not a predictive machine-learning model.",
       },
     ],
     tech: [
@@ -228,6 +228,7 @@ const mainProjects: Project[] = [
       "Pytest",
     ],
     github: "https://github.com/unnkarm/NERV",
+    demo: "https://nerv-superr.streamlit.app/",
     image: "/images/projects/nerv.svg",
   },
 ];
