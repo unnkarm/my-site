@@ -646,10 +646,8 @@ type ProjectGridLayout = "main" | "featured" | "others" | "mini";
 
 function ProjectCard({
   project,
-  technologyPreviewCount = 0,
 }: {
   project: Project;
-  technologyPreviewCount?: number;
 }) {
   return (
     <FadeInStaggerItem className="h-full">
@@ -669,7 +667,6 @@ function ProjectCard({
             : []),
         ]}
         technologies={project.tech}
-        technologyPreviewCount={technologyPreviewCount}
         year={project.date}
         collaboration={project.collaboration}
         github={project.github}
@@ -682,17 +679,15 @@ function ProjectCard({
 function ProjectGrid({
   projects,
   layout,
-  technologyPreviewCount = 0,
 }: {
   projects: Project[];
   layout: ProjectGridLayout;
-  technologyPreviewCount?: number;
 }) {
   const gridClasses: Record<ProjectGridLayout, string> = {
-    main: "grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3",
-    featured: "mx-auto grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2",
-    others: "grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3",
-    mini: "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4",
+    main: "mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+    featured: "mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+    others: "mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
+    mini: "mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3",
   };
 
   return (
@@ -701,7 +696,6 @@ function ProjectGrid({
         <ProjectCard
           key={project.id}
           project={project}
-          technologyPreviewCount={technologyPreviewCount}
         />
       ))}
     </FadeInStagger>
@@ -810,7 +804,6 @@ export default function Projects() {
           <ProjectGrid
             projects={miniProjects}
             layout="mini"
-            technologyPreviewCount={3}
           />
         </section>
 

@@ -39,6 +39,12 @@ export default function Footer() {
       handle: "@unnkarm",
       icon: <span className="font-bold text-xs">𝕏</span>,
     },
+    {
+      name: "Medium",
+      href: "https://medium.com/@unnkarm",
+      handle: "@unnkarm",
+      icon: <span className="flex h-4 w-4 items-center justify-center rounded-full bg-neutral-200 text-[10px] font-black text-black">M</span>,
+    },
   ];
 
   const handleScrollTop = () => {

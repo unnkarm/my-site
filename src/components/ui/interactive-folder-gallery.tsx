@@ -23,7 +23,6 @@ export interface InteractiveFolderGalleryProps {
   collaboration?: string;
   github?: string;
   demo?: string;
-  technologyPreviewCount?: number;
   className?: string;
 }
 
@@ -40,7 +39,6 @@ export function InteractiveFolderGallery({
   collaboration,
   github,
   demo,
-  technologyPreviewCount = 0,
   className,
 }: InteractiveFolderGalleryProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -94,14 +92,14 @@ export function InteractiveFolderGallery({
           hover: { y: 0 },
         }}
         transition={{ type: "spring", stiffness: 320, damping: 24 }}
-        className="group relative block h-full w-full cursor-pointer overflow-visible rounded-xl border border-white/15 bg-neutral-950 text-left shadow-md transition-shadow hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="group relative block h-full w-full cursor-pointer overflow-visible rounded-lg border border-white/10 bg-neutral-950 text-left shadow-sm transition-colors hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
       >
         <div className="relative aspect-video w-full overflow-visible bg-neutral-950">
           <motion.div
-            className="absolute inset-0 z-0 overflow-hidden rounded-xl bg-neutral-950 shadow-lg"
+            className="absolute inset-0 z-0 overflow-hidden rounded-t-lg bg-neutral-950"
             variants={{
               rest: { y: 0, scale: 1, zIndex: 0 },
-              hover: { y: -12, scale: 1.025, zIndex: 10 },
+              hover: { y: -2, scale: 1.01, zIndex: 10 },
             }}
             transition={{ type: "spring", stiffness: 300, damping: 24 }}
           >
@@ -140,18 +138,6 @@ export function InteractiveFolderGallery({
             <p className="mt-2 truncate text-[10px] text-white/45">
               {[status, year, collaboration].filter(Boolean).join(" · ")}
             </p>
-          )}
-          {technologyPreviewCount > 0 && (
-            <div className="mt-2.5 flex flex-wrap gap-1">
-              {technologies.slice(0, technologyPreviewCount).map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[9px] font-medium text-white/55"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
           )}
         </div>
       </motion.button>

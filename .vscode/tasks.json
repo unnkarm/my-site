@@ -84,6 +84,14 @@
 			"command": "npm run lint; if ($?) { npm run build }",
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Build site",
+			"type": "shell",
+			"command": "npm run build",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }

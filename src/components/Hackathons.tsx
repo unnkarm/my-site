@@ -316,30 +316,19 @@ export default function Hackathons() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="relative overflow-hidden rounded-[1.4rem] border border-neutral-800 bg-[#0b0d11] px-5 py-5 md:px-7 md:py-6 shadow-[0_20px_60px_rgba(0,0,0,0.16)]"
+                  className="relative overflow-hidden rounded-xl border border-neutral-800 bg-[#0b0d11] px-5 py-5 md:px-6 md:py-5"
                 >
-                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.06),transparent_38%)]" />
-                  <div className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-blue-500" />
-
-                  <div className="relative flex items-center gap-3 pb-5">
-                    <div aria-hidden="true" className="flex items-center gap-2 rounded-full border border-neutral-700 bg-black/60 px-2 py-1.5 shadow-inner shadow-blue-950/30">
-                      {Array.from({ length: 3 }, (_, index) => (
-                        <span
-                          key={index}
-                          className="h-3.2 w-3.2 rounded-full bg-[#4d9bff]"
-                        />
-                      ))}
-                    </div>
-                    <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-neutral-400">
+                  <div className="relative pb-4">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">
                       Hackathon Showcase • 2025-2026
                     </span>
                   </div>
 
-                  <div className="relative mb-5 max-w-[42rem]">
-                    <h4 className="font-serif text-[1.45rem] md:text-[1.75rem] md:leading-[1.12] font-normal italic tracking-[-0.03em] text-white">
+                  <div className="relative mb-4 max-w-[42rem]">
+                    <h4 className="font-serif text-[1.35rem] md:text-[1.55rem] md:leading-[1.12] font-normal italic tracking-[-0.02em] text-white">
                       Competitive Hackathons &amp; Sprints
                     </h4>
-                    <p className="mt-3 max-w-[34rem] text-[11px] md:text-[12px] leading-relaxed text-neutral-400">
+                    <p className="mt-2 max-w-[34rem] text-[11px] md:text-xs leading-relaxed text-neutral-400">
                       Tackled real-world engineering problem statements, intensive hackathons,
                       and rapid product development sprints. Explore event details,
                       submissions, and verified certificates below.
@@ -348,12 +337,10 @@ export default function Hackathons() {
 
                   <motion.button
                     onClick={toggleShowcase}
-                    className="relative w-full overflow-hidden rounded-xl bg-[#2563eb] px-4 py-3.5 text-left text-white transition-all duration-200 hover:bg-[#2f6ae8] active:scale-[0.995]"
-                    whileHover={{ y: -1 }}
+                    className="relative w-full overflow-hidden rounded-lg bg-[#2563eb] px-4 py-3 text-left text-white transition-colors duration-200 hover:bg-[#2f6ae8] active:scale-[0.995]"
                     whileTap={{ scale: 0.996 }}
                   >
-                    <span className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.13),transparent_34%,transparent_66%,rgba(255,255,255,0.08))]" />
-                    <span className="relative flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-[0.12em] md:text-xs">
+                    <span className="relative flex items-center justify-between gap-3 text-[10px] font-bold uppercase tracking-[0.1em] md:text-xs">
                       <span className="flex items-center gap-3">
                         <Award className="h-4 w-4 md:h-5 md:w-5" />
                         <span>
