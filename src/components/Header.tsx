@@ -26,6 +26,7 @@ export default function Header({ activeSection }: HeaderProps) {
     { id: "about", label: "ABOUT" },
     { id: "skills", label: "SKILLS" },
     { id: "projects", label: "PROJECTS" },
+    { id: "blog", label: "WRITING" },
     { id: "hackathons", label: "EXPERIENCE" },
     { id: "footer", label: "CONTACT" },
   ];

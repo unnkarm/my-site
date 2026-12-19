@@ -4,6 +4,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
+import Blog from "./components/Blog";
 import Hackathons from "./components/Hackathons";
 import GithubStats from "./components/GithubStats";
 import Footer from "./components/Footer";
@@ -18,6 +19,7 @@ export default function App() {
       "about",
       "skills",
       "projects",
+      "blog",
       "hackathons",
       "hackathons-showcase",
       "footer",
@@ -70,6 +72,7 @@ export default function App() {
         <Projects />
         <Hackathons />
         <GithubStats username="unnkarm" />
+        <Blog />
       </main>
 
       {/* Footer and Contacts */}
