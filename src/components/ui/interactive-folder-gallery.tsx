@@ -15,6 +15,7 @@ export interface InteractiveFolderGalleryProps {
   tagline?: string;
   status?: string;
   image: string;
+  coverImage?: string;
   fallbackImage?: string;
   summary: string;
   details?: ProjectFolderDetail[];
@@ -31,6 +32,7 @@ export function InteractiveFolderGallery({
   tagline,
   status,
   image,
+  coverImage,
   fallbackImage,
   summary,
   details = [],
@@ -92,11 +94,11 @@ export function InteractiveFolderGallery({
           hover: { y: 0 },
         }}
         transition={{ type: "spring", stiffness: 320, damping: 24 }}
-        className="group relative block h-full w-full cursor-pointer overflow-visible rounded-lg border border-white/10 bg-neutral-950 text-left shadow-sm transition-colors hover:border-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+        className="group relative block h-full w-full cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-neutral-950 text-left shadow-sm transition-colors hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
       >
         <div className="relative aspect-video w-full overflow-visible bg-neutral-950">
           <motion.div
-            className="absolute inset-0 z-0 overflow-hidden rounded-t-lg bg-neutral-950"
+            className="absolute inset-0 z-0 overflow-hidden rounded-t-2xl bg-neutral-950"
             variants={{
               rest: { y: 0, scale: 1, zIndex: 0 },
               hover: { y: -2, scale: 1.01, zIndex: 10 },
@@ -104,21 +106,15 @@ export function InteractiveFolderGallery({
             transition={{ type: "spring", stiffness: 300, damping: 24 }}
           >
             <img
-              src={previewImage}
+              src={coverImage ?? previewImage}
               alt={`${folderName} project preview`}
               className="h-full w-full object-contain"
               loading="lazy"
               draggable={false}
-              onLoad={updatePreviewAspectRatio}
-              onError={() => {
-                if (fallbackImage && previewImage !== fallbackImage) {
-                  setPreviewImage(fallbackImage);
-                }
-              }}
             />
           </motion.div>
         </div>
-        <div className="relative z-0 rounded-b-xl p-3.5 text-white sm:p-4">
+        <div className="relative z-0 rounded-b-2xl p-3.5 text-white sm:p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h3 className="truncate text-sm font-bold leading-tight sm:text-base">

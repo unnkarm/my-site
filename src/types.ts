@@ -17,6 +17,7 @@ export interface Project {
   github?: string;
   demo?: string;
   image: string;
+  coverImage?: string;
   fallbackImage?: string;
   collaboration?: string;
 }

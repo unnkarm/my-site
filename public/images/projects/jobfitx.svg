@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="0" x2="1510" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111A23"/>
+      <stop offset="1" stop-color="#080B12"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="900" y1="190" x2="1410" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#53D6C7"/>
+      <stop offset="1" stop-color="#6EA8FF"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#D5E3F2" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <text x="100" y="126" fill="#70D9CD" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">RESUME INTELLIGENCE &amp; CAREER MATCHING</text>
+  <text x="92" y="286" fill="#F2F5F7" font-family="Arial,sans-serif" font-size="120" font-weight="800" letter-spacing="-7">JOBFITX</text>
+  <text x="104" y="352" fill="#9DA9B3" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">UNDERSTAND  /  IMPROVE  /  FIND YOUR FIT</text>
+  <text x="105" y="481" fill="#E0E9EB" font-family="Arial,sans-serif" font-size="20" font-weight="700">RESUME SKILL ANALYSIS</text>
+  <text x="105" y="520" fill="#929FA5" font-family="Arial,sans-serif" font-size="17">Turn experience into a clear skills profile</text>
+  <text x="105" y="579" fill="#E0E9EB" font-family="Arial,sans-serif" font-size="20" font-weight="700">ROLE &amp; MARKET MATCHING</text>
+  <text x="105" y="618" fill="#929FA5" font-family="Arial,sans-serif" font-size="17">Explore opportunities and close skill gaps</text>
+  <rect x="845" y="184" width="592" height="526" rx="28" fill="#121820" stroke="#78C9CC" stroke-opacity=".3" stroke-width="2"/>
+  <text x="887" y="239" fill="#E7ECEF" font-family="Arial,sans-serif" font-size="18" font-weight="700">YOUR CAREER PROFILE</text>
+  <rect x="887" y="272" width="222" height="310" rx="17" fill="#1A222C"/>
+  <circle cx="998" cy="351" r="46" fill="#243643" stroke="#62D4C8" stroke-opacity=".75" stroke-width="3"/>
+  <path d="M976 352h44M998 330v44" stroke="#6DE0D1" stroke-width="4" stroke-linecap="round"/>
+  <text x="922" y="432" fill="#EAF0F2" font-family="Arial,sans-serif" font-size="18" font-weight="700">SKILLS PROFILE</text>
+  <rect x="916" y="460" width="162" height="8" rx="4" fill="#2B3740"/>
+  <rect x="916" y="460" width="127" height="8" rx="4" fill="#61D7C8"/>
+  <rect x="916" y="492" width="162" height="8" rx="4" fill="#2B3740"/>
+  <rect x="916" y="492" width="102" height="8" rx="4" fill="#76C5E5"/>
+  <rect x="916" y="524" width="162" height="8" rx="4" fill="#2B3740"/>
+  <rect x="916" y="524" width="145" height="8" rx="4" fill="#8FADFF"/>
+  <rect x="1132" y="272" width="263" height="310" rx="17" fill="#1A222C"/>
+  <text x="1162" y="316" fill="#A1ADB8" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">ROLE MATCH</text>
+  <text x="1162" y="357" fill="#F0F4F5" font-family="Arial,sans-serif" font-size="24" font-weight="700">Data Analyst</text>
+  <circle cx="1264" cy="447" r="61" stroke="#2B3740" stroke-width="12"/>
+  <path d="M1204 447a60 60 0 0 1 98-46" stroke="url(#accent)" stroke-width="12" stroke-linecap="round"/>
+  <text x="1233" y="455" fill="#F1F4F5" font-family="Arial,sans-serif" font-size="25" font-weight="700">82%</text>
+  <text x="1183" y="540" fill="#90A0AA" font-family="Arial,sans-serif" font-size="14">Skills alignment</text>
+  <path d="M887 619h508" stroke="#FFFFFF" stroke-opacity=".1"/>
+  <text x="887" y="662" fill="#A3B1B6" font-family="Arial,sans-serif" font-size="13" letter-spacing="3">ANALYZE  /  MATCH  /  GROW</text>
+</svg>

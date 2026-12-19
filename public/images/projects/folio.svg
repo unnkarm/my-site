@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="50" y1="0" x2="1500" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211A17"/>
+      <stop offset="1" stop-color="#0D0B0A"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="890" y1="170" x2="1420" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3D9B7"/>
+      <stop offset="1" stop-color="#BC5A38"/>
+    </linearGradient>
+    <pattern id="grain" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#F7EDE0" fill-opacity=".09"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grain)" d="M0 0h1600v900H0z"/>
+  <text x="100" y="126" fill="#D87A50" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">EVENT PHOTOGRAPHY &amp; ALBUM STUDIO</text>
+  <text x="92" y="286" fill="#F5EEE5" font-family="Georgia,serif" font-size="142" font-weight="700" letter-spacing="-5">Folio</text>
+  <text x="104" y="352" fill="#B8A99D" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">GATHER  /  DESIGN  /  REMEMBER</text>
+  <text x="105" y="481" fill="#E8DCCF" font-family="Arial,sans-serif" font-size="20" font-weight="700">PRIVATE EVENT GALLERIES</text>
+  <text x="105" y="520" fill="#A99B90" font-family="Arial,sans-serif" font-size="17">Find and share the moments that matter</text>
+  <text x="105" y="579" fill="#E8DCCF" font-family="Arial,sans-serif" font-size="20" font-weight="700">DESIGNED ALBUMS</text>
+  <text x="105" y="618" fill="#A99B90" font-family="Arial,sans-serif" font-size="17">From creative layouts to print-ready pages</text>
+  <circle cx="1176" cy="445" r="285" fill="#C66A46" fill-opacity=".09"/>
+  <g transform="rotate(-12 1055 428)">
+    <rect x="911" y="205" width="292" height="414" rx="5" fill="#F1E8DC"/>
+    <rect x="930" y="224" width="254" height="354" fill="#49352A"/>
+    <path d="M930 445c62-90 108-52 151-109 34-45 60-68 103-83v325H930V445Z" fill="#D99062"/>
+    <circle cx="1070" cy="354" r="53" fill="#F0C28F" fill-opacity=".75"/>
+    <text x="948" y="602" fill="#705443" font-family="Georgia,serif" font-size="14" letter-spacing="2">GOLDEN HOUR</text>
+  </g>
+  <g transform="rotate(8 1220 465)">
+    <rect x="1071" y="258" width="292" height="414" rx="5" fill="#FAF4EB"/>
+    <rect x="1090" y="277" width="254" height="354" fill="#6C4035"/>
+    <path d="M1090 499c61-100 106-54 151-109 35-43 60-74 103-95v336h-254V499Z" fill="#BF714F"/>
+    <circle cx="1225" cy="407" r="50" fill="#F2D1A5" fill-opacity=".8"/>
+    <text x="1110" y="655" fill="#705443" font-family="Georgia,serif" font-size="14" letter-spacing="2">THE DAY, KEPT</text>
+  </g>
+  <rect x="968" y="701" width="430" height="3" rx="1.5" fill="url(#warm)" fill-opacity=".8"/>
+  <text x="970" y="741" fill="#B3A398" font-family="Arial,sans-serif" font-size="14" letter-spacing="4">GUEST GALLERIES  /  ALBUMS  /  PRINT</text>
+</svg>

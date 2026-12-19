@@ -5,6 +5,7 @@
 
 import { FadeIn, FadeInStagger, FadeInStaggerItem } from "./MotionReveal";
 import { InteractiveFolderGallery } from "@/components/ui/interactive-folder-gallery";
+import huddleupCover from "@/assets/images/projects/huddleup.svg";
 import type { Project } from "../types";
 
 const mainProjects: Project[] = [
@@ -334,8 +335,8 @@ const featuredCollaborations: Project[] = [
 
 const otherCollaborations: Project[] = [
   {
-    id: "meetpilot",
-    title: "MeetPilot",
+    id: "huddleup",
+    title: "HuddleUp",
     tagline: "AI meeting transcription & growth monitoring",
     status: "Beta",
     role:
@@ -378,9 +379,10 @@ const otherCollaborations: Project[] = [
       "Ollama",
       "Vexa",
     ],
-    github: "https://github.com/unnkarm/meetpilot",
-    demo: "https://meetpilot-ai-agent.vercel.app",
-    image: "/images/projects/meetpilot.png",
+    github: "https://github.com/unnkarm/huddleup.git",
+    demo: "https://huddleupx.vercel.app",
+    image: huddleupCover,
+    coverImage: huddleupCover,
     fallbackImage:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNFovtm2xXafHJ1DljctAEsS59GMduWxgfHsV7oxx_oOfjUFmTWAjRFCo&s=10",
   },
@@ -431,6 +433,7 @@ const otherCollaborations: Project[] = [
     github: "https://github.com/unnkarm/MindSaathi",
     demo: "https://mind-saathi.vercel.app",
     image: "/images/projects/mindsaathi.png",
+    coverImage: "/images/projects/mindsaathi.svg",
     fallbackImage:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTy8rJrSv45CKWLdglXxRuTF-WD0-ZMZ6BngH3Nysk-BQ&s=10",
   },
@@ -483,6 +486,7 @@ const otherCollaborations: Project[] = [
     github: "https://github.com/Antarik06/Folio",
     demo: "https://folio-wheat-chi.vercel.app/",
     image: "/images/projects/folio.png",
+    coverImage: "/images/projects/folio.svg",
     fallbackImage:
       "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?q=80&w=800&auto=format&fit=crop",
   },
@@ -527,6 +531,7 @@ const miniProjects: Project[] = [
     github: "https://github.com/unnkarm/walletox",
     demo: "https://walletox-j9ap33kwd5xvaa3eycwcli.streamlit.app/",
     image: "/images/projects/walletox.png",
+    coverImage: "/images/projects/walletox.svg",
   },
   {
     id: "jobfitx",
@@ -567,6 +572,7 @@ const miniProjects: Project[] = [
     github: "https://github.com/unnkarm/jobfitx",
     demo: "https://jobfitx-rkl95gfptrbivq4p8rvnae.streamlit.app/",
     image: "/images/projects/jobfitx.png",
+    coverImage: "/images/projects/jobfitx.svg",
   },
   {
     id: "vanguardx",
@@ -601,6 +607,7 @@ const miniProjects: Project[] = [
     github: "https://github.com/unnkarm/healthdashx",
     demo: "https://vanguardx-mhvdvusptgkamty3zmhy25.streamlit.app/",
     image: "/images/projects/vanguardx.png",
+    coverImage: "/images/projects/vanguardx.svg",
   },
   {
     id: "gitnote",
@@ -656,6 +663,7 @@ function ProjectCard({
         tagline={project.tagline}
         status={project.status}
         image={project.image}
+        coverImage={project.coverImage}
         fallbackImage={project.fallbackImage}
         summary={project.problem}
         details={[

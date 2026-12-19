@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="0" x2="1500" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#151820"/>
+      <stop offset="1" stop-color="#07090D"/>
+    </linearGradient>
+    <linearGradient id="chart" x1="910" y1="300" x2="1380" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69C9FF"/>
+      <stop offset="1" stop-color="#9B8CFF"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#C9D7E8" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v900H0z"/>
+  <text x="100" y="126" fill="#78C7F5" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="7">PERSONAL FINANCE INTELLIGENCE</text>
+  <text x="92" y="286" fill="#F3F4F6" font-family="Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="-7">WALLETOX</text>
+  <text x="104" y="352" fill="#A3AAB7" font-family="Arial,sans-serif" font-size="24" letter-spacing="2">TRACK  /  FORECAST  /  TAKE CONTROL</text>
+  <text x="105" y="481" fill="#E4E8EF" font-family="Arial,sans-serif" font-size="20" font-weight="700">SPENDING &amp; BUDGETS</text>
+  <text x="105" y="520" fill="#929BA9" font-family="Arial,sans-serif" font-size="17">A clearer view of where money goes</text>
+  <text x="105" y="579" fill="#E4E8EF" font-family="Arial,sans-serif" font-size="20" font-weight="700">FORECASTS &amp; ANOMALIES</text>
+  <text x="105" y="618" fill="#929BA9" font-family="Arial,sans-serif" font-size="17">Signals grounded in your own history</text>
+  <rect x="843" y="184" width="594" height="525" rx="28" fill="#12161D" stroke="#79BFE3" stroke-opacity=".28" stroke-width="2"/>
+  <text x="886" y="239" fill="#E9EDF3" font-family="Arial,sans-serif" font-size="18" font-weight="700">MONTHLY OVERVIEW</text>
+  <text x="886" y="282" fill="#8995A5" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">AVAILABLE BALANCE</text>
+  <text x="886" y="335" fill="#F3F6FA" font-family="Arial,sans-serif" font-size="42" font-weight="700">₹ 48,250</text>
+  <rect x="1228" y="224" width="158" height="48" rx="14" fill="#1B2834"/>
+  <text x="1250" y="254" fill="#7DCFFF" font-family="Arial,sans-serif" font-size="14" font-weight="700">THIS MONTH</text>
+  <rect x="884" y="371" width="512" height="224" rx="18" fill="#181E27"/>
+  <path d="M917 547h449M917 493h449M917 439h449" stroke="#E6EDF5" stroke-opacity=".08"/>
+  <path d="m917 523 67-36 66 13 68-72 66 40 68-59 67 21 47-49" stroke="url(#chart)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="984" cy="487" r="6" fill="#76CFFF"/>
+  <circle cx="1050" cy="500" r="6" fill="#79C1FF"/>
+  <circle cx="1118" cy="428" r="6" fill="#829EFF"/>
+  <circle cx="1184" cy="468" r="6" fill="#898FFF"/>
+  <circle cx="1252" cy="409" r="6" fill="#9188FF"/>
+  <circle cx="1319" cy="430" r="6" fill="#9686FF"/>
+  <text x="887" y="633" fill="#9BA7B5" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">HISTORY  /  BUDGETS  /  INSIGHTS</text>
+  <rect x="887" y="656" width="154" height="5" rx="2.5" fill="#66C6F5"/>
+  <rect x="1053" y="656" width="154" height="5" rx="2.5" fill="#8987FF" fill-opacity=".7"/>
+  <rect x="1219" y="656" width="154" height="5" rx="2.5" fill="#7D9BEF" fill-opacity=".45"/>
+</svg>
