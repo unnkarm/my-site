@@ -3,20 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ArrowUpRight, BookOpen, PenLine } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { FadeIn } from "./MotionReveal";
 
 const mediumProfile = "https://medium.com/@unnkarm";
 const featuredArticle =
   "https://medium.com/@unnkarm/the-art-of-taking-risks-beyond-the-comfort-of-certainty-457bc1e47a2a?sharedUserId=unnkarm";
-
-const plannedTopics = [
-  "Can we quantify pressure in cricket?",
-  "When should an ML model not make a prediction?",
-  "How should we evaluate an AI system?",
-  "What makes an AI product genuinely useful?",
-  "Lessons from experiments that didn't work.",
-];
 
 export default function Blog() {
   return (
@@ -56,64 +48,30 @@ export default function Blog() {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-stretch">
-            {/* Existing published Medium essay */}
-            <a
-              href={featuredArticle}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group lg:col-span-5 flex flex-col justify-between gap-5 rounded-2xl border border-neutral-200 bg-white p-6 transition-all hover:border-blue-200 hover:shadow-sm"
-            >
-              <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <BookOpen className="h-5 w-5" />
+          <a
+            href={featuredArticle}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex max-w-2xl flex-col justify-between gap-5 rounded-2xl border border-neutral-200 bg-white p-6 transition-all hover:border-blue-200 hover:shadow-sm"
+          >
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <BookOpen className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <span className="mb-1 block text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                  Published on Medium
                 </span>
-                <div className="min-w-0">
-                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-widest text-neutral-400">
-                    Published on Medium
-                  </span>
-                  <h3 className="text-base font-bold leading-snug text-black transition-colors group-hover:text-blue-600">
-                    The Art of Taking Risks: Beyond the Comfort of Certainty
-                  </h3>
-                </div>
+                <h3 className="text-base font-bold leading-snug text-black transition-colors group-hover:text-blue-600 sm:text-lg">
+                  The Art of Taking Risks: Beyond the Comfort of Certainty
+                </h3>
               </div>
-              <div className="flex items-center justify-between border-t border-neutral-100 pt-3.5 text-xs font-semibold text-neutral-500 group-hover:text-blue-600 transition-colors">
-                <span>Read article</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </div>
-            </a>
-
-            {/* Clean empty state / upcoming note topics (no fabricated articles) */}
-            <div className="lg:col-span-7 rounded-2xl border border-dashed border-neutral-300/90 bg-white/70 p-6">
-              <div className="mb-4 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
-                  <PenLine className="h-3.5 w-3.5 text-red-500/80" />
-                  <span>Technical Notes Queue</span>
-                </div>
-                <span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[10px] font-semibold text-neutral-500">
-                  Coming soon
-                </span>
-              </div>
-              <ul className="divide-y divide-neutral-100">
-                {plannedTopics.map((topic, index) => (
-                  <li
-                    key={topic}
-                    className="flex items-center justify-between gap-3 py-2.5 text-sm text-neutral-600"
-                  >
-                    <span className="flex items-center gap-3 min-w-0">
-                      <span className="font-mono text-[10px] font-bold text-neutral-300">
-                        0{index + 1}
-                      </span>
-                      <span className="font-medium">{topic}</span>
-                    </span>
-                    <span className="hidden sm:inline shrink-0 text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
-                      Draft topic
-                    </span>
-                  </li>
-                ))}
-              </ul>
             </div>
-          </div>
+            <div className="flex items-center justify-between border-t border-neutral-100 pt-3.5 text-xs font-semibold text-neutral-500 group-hover:text-blue-600 transition-colors">
+              <span>Read article</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </div>
+          </a>
         </FadeIn>
       </div>
     </section>

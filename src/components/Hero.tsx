@@ -5,12 +5,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Github, Linkedin, FileText } from "lucide-react";
+import { ArrowUpRight, Download, Github, Linkedin, FileText } from "lucide-react";
 import { WebCorner } from "./WebMotifs";
+import ResumeModal, { RESUME_PDF_URL } from "./ResumeModal";
 
 const GITHUB_URL = "https://github.com/unnkarm";
 const LINKEDIN_URL = "https://www.linkedin.com/in/unnita-karmakar-b216a9378";
-const RESUME_URL = "https://drive.google.com/file/d/1uJ0ngCiKVFoCN3MQLctnShk4kgBuFAlv/view?usp=sharing";
 const MINI_ME_GREETINGS = [
   "hey! that's me!",
   "hi, I build cool stuff",
@@ -20,6 +20,7 @@ const MINI_ME_GREETINGS = [
 export default function Hero() {
   const [time, setTime] = useState("");
   const [miniNote, setMiniNote] = useState<string | null>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const noteTimeoutRef = useRef<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -328,15 +329,27 @@ export default function Hero() {
                 </div>
               </button>
 
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 border border-black rounded-full font-bold text-xs tracking-wider uppercase hover:bg-neutral-50 hover:border-red-500 active:scale-95 transition-all duration-200 cursor-pointer bg-white"
-              >
-                <FileText className="w-3.5 h-3.5 text-neutral-600 group-hover:text-red-600 transition-colors" />
-                <span>Resume</span>
-              </a>
+              <div className="inline-flex items-center overflow-hidden rounded-full border border-black bg-white transition-colors hover:border-red-500">
+                <button
+                  type="button"
+                  aria-haspopup="dialog"
+                  onClick={() => setResumeOpen(true)}
+                  className="group inline-flex items-center gap-2 pl-6 pr-4 py-3.5 font-bold text-xs tracking-wider uppercase hover:bg-neutral-50 active:scale-95 transition-all duration-200 cursor-pointer"
+                >
+                  <FileText className="w-3.5 h-3.5 text-neutral-600 group-hover:text-red-600 transition-colors" />
+                  <span>Resume</span>
+                </button>
+                <span className="h-5 w-px bg-neutral-200" aria-hidden="true" />
+                <a
+                  href={RESUME_PDF_URL}
+                  download="Unnita_Karmakar_Resume.pdf"
+                  aria-label="Download Resume PDF"
+                  title="Download Resume PDF"
+                  className="group inline-flex items-center justify-center pl-3.5 pr-4 py-3.5 text-neutral-600 hover:bg-neutral-50 hover:text-blue-600 transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
 
             {/* Direct social links */}
@@ -377,6 +390,7 @@ export default function Hero() {
           <span className="text-black tabular-nums">{time || "00:00:00"}</span>
         </div>
       </div>
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </section>
   );
 }

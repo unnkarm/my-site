@@ -93,10 +93,11 @@ export default function ContactForm() {
                 Available on request for internships, collaborations, and opportunities.
               </p>
               <a
-                href="mailto:unnitakarmakar2005@gmail.com?subject=Resume%20Request"
+                href="/Unnita_Karmakar_Resume.pdf"
+                download="Unnita_Karmakar_Resume.pdf"
                 className="mt-3 inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-blue-700"
               >
-                Request Resume
+                Download Resume
               </a>
             </div>
 

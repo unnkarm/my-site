@@ -17,6 +17,8 @@ import {
   ExternalLink,
   Film,
   Music2,
+  Pause,
+  Play,
   Trophy,
   X,
   ArrowUpRight,
@@ -227,7 +229,7 @@ function CinemaTicketArtifact({
 
         {/* Perforated ticket footer */}
         <div className="relative z-10 mt-6 flex items-center justify-between border-t border-dashed border-white/15 pt-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-400 transition-colors group-hover:text-white">
-          <span>Reel · Watchlist · Reviews</span>
+          <span>Reel · Genres · Watchlist</span>
           <span className="inline-flex items-center gap-1 text-red-400">
             Open <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
@@ -241,102 +243,145 @@ function CinemaTicketArtifact({
 function VinylSleeveArtifact({
   cat,
   onOpen,
+  isPlaying,
+  onTogglePlay,
+  hasAudio,
 }: {
   cat: OffTheClockCategory;
   onOpen: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  isPlaying: boolean;
+  onTogglePlay: () => void;
+  hasAudio: boolean;
 }) {
   return (
-    <TiltStage
-      onClick={onOpen}
-      ariaLabel={`Open ${cat.title} notes`}
-      className="rounded-3xl"
-    >
-      <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-3xl border border-blue-200/80 bg-gradient-to-br from-[#eef4ff] via-white to-neutral-50 p-6 sm:p-7 shadow-[0_18px_40px_-24px_rgba(37,99,235,0.28)] transition-all duration-300 group-hover:border-blue-300 group-hover:shadow-[0_24px_50px_-22px_rgba(37,99,235,0.38)]">
-        {/* Top status row */}
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
-            <span className="flex items-end gap-[2px] h-2.5" aria-hidden="true">
-              {[0, 0.2, 0.4].map((delay, i) => (
-                <motion.span
-                  key={i}
-                  className="w-[2px] rounded-full bg-blue-600"
-                  animate={{ height: ["35%", "100%", "45%"] }}
-                  transition={{ duration: 0.9, repeat: Infinity, delay, ease: "easeInOut" }}
-                />
-              ))}
+    <div className="relative h-full">
+      <TiltStage
+        onClick={onOpen}
+        ariaLabel={`Open ${cat.title} notes`}
+        className="rounded-3xl"
+      >
+        <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-3xl border border-blue-200/80 bg-gradient-to-br from-[#eef4ff] via-white to-neutral-50 p-6 sm:p-7 shadow-[0_18px_40px_-24px_rgba(37,99,235,0.28)] transition-all duration-300 group-hover:border-blue-300 group-hover:shadow-[0_24px_50px_-22px_rgba(37,99,235,0.38)]">
+          {/* Top status row */}
+          <div className="relative z-10 flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
+              <span className="flex items-end gap-[2px] h-2.5" aria-hidden="true">
+                {[0, 0.2, 0.4].map((delay, i) => (
+                  <motion.span
+                    key={i}
+                    className="w-[2px] rounded-full bg-blue-600"
+                    animate={{ height: isPlaying ? ["30%", "100%", "35%"] : ["35%", "75%", "40%"] }}
+                    transition={{
+                      duration: isPlaying ? 0.55 : 1.1,
+                      repeat: Infinity,
+                      delay,
+                      ease: "easeInOut",
+                    }}
+                  />
+                ))}
+              </span>
+              {isPlaying ? "Playing preview" : cat.statusLabel}
             </span>
-            {cat.statusLabel}
-          </span>
-          {cat.isPlaceholder && (
-            <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400">
-              Draft
-            </span>
-          )}
-        </div>
+            {cat.isPlaceholder && (
+              <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400">
+                Draft
+              </span>
+            )}
+          </div>
 
-        {/* Interactive Vinyl Record + Sleeve centerpiece */}
-        <div className="relative my-5 flex items-center justify-center py-1">
-          <div className="relative h-28 w-44">
-            {/* Vinyl disc slides out & spins on hover */}
-            <div
-              aria-hidden="true"
-              className="absolute left-12 top-1/2 -translate-y-1/2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-10"
-            >
-              <motion.div
-                className="relative flex h-24 w-24 items-center justify-center rounded-full border border-neutral-900 bg-[repeating-radial-gradient(circle_at_center,#111_0_2px,#1f2937_2.5px_3.5px)] shadow-lg"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+          {/* Interactive Vinyl Record + Sleeve centerpiece */}
+          <div className="relative my-5 flex items-center justify-center py-1">
+            <div className="relative h-28 w-44">
+              {/* Vinyl disc slides out & spins on hover (and stays out while playing) */}
+              <div
+                aria-hidden="true"
+                className={`absolute left-12 top-1/2 -translate-y-1/2 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  isPlaying ? "translate-x-10" : "group-hover:translate-x-10"
+                }`}
               >
-                {/* Record glossy reflection */}
-                <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_45deg,transparent_0deg,rgba(255,255,255,0.16)_30deg,transparent_70deg,rgba(255,255,255,0.1)_210deg,transparent_250deg)]" />
-                {/* Classic Blue Center Label */}
-                <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-black bg-blue-600">
-                  <span className="h-2.5 w-2.5 rounded-full bg-white border border-black" />
-                </div>
-              </motion.div>
-            </div>
+                <motion.div
+                  className="relative flex h-24 w-24 items-center justify-center rounded-full border border-neutral-900 bg-[repeating-radial-gradient(circle_at_center,#111_0_2px,#1f2937_2.5px_3.5px)] shadow-lg"
+                  animate={{ rotate: 360 }}
+                  transition={{
+                    duration: isPlaying ? 2.4 : 6,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                >
+                  {/* Record glossy reflection */}
+                  <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_45deg,transparent_0deg,rgba(255,255,255,0.16)_30deg,transparent_70deg,rgba(255,255,255,0.1)_210deg,transparent_250deg)]" />
+                  {/* Classic Blue Center Label */}
+                  <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-black bg-blue-600">
+                    <span className="h-2.5 w-2.5 rounded-full bg-white border border-black" />
+                  </div>
+                </motion.div>
+              </div>
 
-            {/* Album Sleeve Cover */}
-            <div className="relative z-10 flex h-28 w-28 flex-col justify-between overflow-hidden rounded-xl border border-neutral-900 bg-neutral-950 p-3 text-white shadow-xl transition-transform duration-300 group-hover:-rotate-2">
-              {cat.spotlight.coverImage ? (
-                <img
-                  src={cat.spotlight.coverImage}
-                  alt={`${cat.title} cover`}
-                  className="absolute inset-0 h-full w-full object-cover"
-                  loading="lazy"
-                />
-              ) : (
-                <>
-                  <div aria-hidden="true" className="flex items-center justify-between">
-                    <Music2 className="h-4 w-4 text-blue-400" />
-                    <span className="font-mono text-[8px] text-white/45">LP-01</span>
-                  </div>
-                  <div>
-                    <p className="font-mono text-[7px] uppercase tracking-widest text-red-400">
-                      Side A
-                    </p>
-                    <p className="font-serif text-sm italic leading-tight text-white">
-                      Now Playing
-                    </p>
-                  </div>
-                </>
-              )}
+              {/* Album Sleeve Cover */}
+              <div className="relative z-10 flex h-28 w-28 flex-col justify-between overflow-hidden rounded-xl border border-neutral-900 bg-neutral-950 p-3 text-white shadow-xl transition-transform duration-300 group-hover:-rotate-2">
+                {cat.spotlight.coverImage ? (
+                  <img
+                    src={cat.spotlight.coverImage}
+                    alt={`${cat.spotlight.title} album cover`}
+                    className="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <>
+                    <div aria-hidden="true" className="flex items-center justify-between">
+                      <Music2 className="h-4 w-4 text-blue-400" />
+                      <span className="font-mono text-[8px] text-white/45">LP-01</span>
+                    </div>
+                    <div>
+                      <p className="font-mono text-[7px] uppercase tracking-widest text-red-400">
+                        Side A
+                      </p>
+                      <p className="font-serif text-sm italic leading-tight text-white">
+                        Now Playing
+                      </p>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Title & footer */}
+          <div className="relative z-10">
+            <h3 className="text-xl font-bold tracking-tight text-black">
+              {cat.title}
+            </h3>
+            <p className="mt-0.5 truncate text-xs text-neutral-500">
+              {cat.spotlight.title} · {cat.spotlight.subtitle.split("·")[0].trim()}
+            </p>
+            <div className="mt-2.5 flex items-center justify-between border-t border-blue-200/60 pt-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500 transition-colors group-hover:text-blue-600">
+              <span>Playlists &amp; albums</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
           </div>
         </div>
+      </TiltStage>
 
-        {/* Title & footer */}
-        <div className="relative z-10">
-          <h3 className="text-xl font-bold tracking-tight text-black">
-            {cat.title}
-          </h3>
-          <div className="mt-2 flex items-center justify-between border-t border-blue-200/60 pt-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-500 transition-colors group-hover:text-blue-600">
-            <span>Playlists &amp; albums</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </div>
-        </div>
-      </div>
-    </TiltStage>
+      {/* Sibling Play/Pause button (avoids nesting button inside TiltStage button) */}
+      {hasAudio && (
+        <button
+          type="button"
+          onClick={onTogglePlay}
+          aria-label={isPlaying ? `Pause ${cat.spotlight.title} preview` : `Play ${cat.spotlight.title} preview`}
+          title={isPlaying ? "Pause preview" : `Play ${cat.spotlight.title}`}
+          className={`absolute right-5 top-5 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border-2 border-neutral-900 shadow-[2px_2px_0_rgba(0,0,0,0.85)] transition-all hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ${
+            isPlaying
+              ? "bg-blue-600 text-white"
+              : "bg-white text-black hover:bg-blue-600 hover:text-white"
+          }`}
+        >
+          {isPlaying ? (
+            <Pause className="h-3.5 w-3.5 fill-current" />
+          ) : (
+            <Play className="h-3.5 w-3.5 translate-x-[1px] fill-current" />
+          )}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -593,6 +638,42 @@ export default function OffTheClock() {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerTitleId = useId();
 
+  // Shared audio preview player for Music spotlight ("play the current fav")
+  const musicCategory = offTheClockCategories.find((c) => c.id === "music")!;
+  const previewUrl = musicCategory.spotlight.audioPreviewUrl;
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [isPlayingPreview, setIsPlayingPreview] = useState(false);
+  const [previewProgress, setPreviewProgress] = useState(0);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    return () => {
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    };
+  }, []);
+
+  const toggleMusicPreview = async () => {
+    const audio = audioRef.current;
+    if (!audio || !previewUrl) return;
+    setPreviewError(null);
+    if (isPlayingPreview) {
+      audio.pause();
+      setIsPlayingPreview(false);
+      return;
+    }
+    try {
+      await audio.play();
+      setIsPlayingPreview(true);
+    } catch {
+      setIsPlayingPreview(false);
+      setPreviewError("Audio preview unavailable — open on Spotify.");
+    }
+  };
+
   useEffect(() => {
     if (!selected) return;
 
@@ -635,6 +716,29 @@ export default function OffTheClock() {
       <WebCorner position="top-right" className="text-neutral-900/[0.045]" />
       <WebCorner position="bottom-left" className="text-neutral-900/[0.035]" />
 
+      {previewUrl && (
+        <audio
+          ref={audioRef}
+          src={previewUrl}
+          preload="none"
+          onTimeUpdate={(e) => {
+            const el = e.currentTarget;
+            if (el.duration > 0) {
+              setPreviewProgress((el.currentTime / el.duration) * 100);
+            }
+          }}
+          onEnded={() => {
+            setIsPlayingPreview(false);
+            setPreviewProgress(0);
+          }}
+          onPause={() => setIsPlayingPreview(false)}
+          onError={() => {
+            setIsPlayingPreview(false);
+            setPreviewError("Audio preview unavailable — open on Spotify.");
+          }}
+        />
+      )}
+
       <div className="relative z-10 mx-auto max-w-6xl">
         <FadeIn>
           <div className="mb-12 flex items-end justify-between gap-6">
@@ -669,7 +773,13 @@ export default function OffTheClock() {
             <CinemaTicketArtifact cat={cinema} onOpen={openCategory(cinema)} />
           </FadeIn>
           <FadeIn delay={0.12} className="md:col-span-5">
-            <VinylSleeveArtifact cat={music} onOpen={openCategory(music)} />
+            <VinylSleeveArtifact
+              cat={music}
+              onOpen={openCategory(music)}
+              isPlaying={isPlayingPreview}
+              onTogglePlay={toggleMusicPreview}
+              hasAudio={Boolean(previewUrl)}
+            />
           </FadeIn>
           <FadeIn delay={0.18} className="md:col-span-5">
             <MatchdayScoreboardArtifact cat={sports} onOpen={openCategory(sports)} />
@@ -830,7 +940,15 @@ export default function OffTheClock() {
                           className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-[2deg] rounded-[2px] border border-amber-300/60 bg-amber-100/80 shadow-xs"
                         />
 
-                        <div className="flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-900 bg-neutral-950 text-white shadow-sm">
+                        <div
+                          className={`flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-900 bg-neutral-950 text-white shadow-sm ${
+                            selected.spotlight.aspect === "square"
+                              ? "h-20 w-20"
+                              : selected.spotlight.aspect === "wide"
+                                ? "h-20 w-28"
+                                : "h-24 w-16"
+                          }`}
+                        >
                           {selected.spotlight.coverImage ? (
                             <img
                               src={selected.spotlight.coverImage}
@@ -842,9 +960,9 @@ export default function OffTheClock() {
                             <CategoryIcon id={selected.id} className="h-7 w-7 text-red-400" />
                           )}
                         </div>
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                           <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-red-600">
-                            Spotlight
+                            {selected.spotlight.label ?? "Spotlight"}
                           </p>
                           <p className="mt-1 text-lg font-bold leading-snug text-black sm:text-xl">
                             {selected.spotlight.title}
@@ -852,6 +970,56 @@ export default function OffTheClock() {
                           <p className="mt-0.5 text-sm text-neutral-500">
                             {selected.spotlight.subtitle}
                           </p>
+
+                          {(selected.spotlight.audioPreviewUrl || selected.spotlight.link) && (
+                            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                              {selected.spotlight.audioPreviewUrl && (
+                                <button
+                                  type="button"
+                                  onClick={toggleMusicPreview}
+                                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-neutral-900 px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider shadow-[2px_2px_0_rgba(0,0,0,0.85)] transition-all hover:-translate-y-0.5 active:translate-y-0 ${
+                                    isPlayingPreview
+                                      ? "bg-blue-600 text-white"
+                                      : "bg-black text-white hover:bg-blue-600"
+                                  }`}
+                                >
+                                  {isPlayingPreview ? (
+                                    <Pause className="h-3 w-3 fill-current" />
+                                  ) : (
+                                    <Play className="h-3 w-3 translate-x-[0.5px] fill-current" />
+                                  )}
+                                  <span>{isPlayingPreview ? "Pause preview" : "Play current fav"}</span>
+                                </button>
+                              )}
+
+                              {selected.spotlight.link && (
+                                <a
+                                  href={selected.spotlight.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 rounded-full border border-neutral-300 bg-neutral-50 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-neutral-700 transition-colors hover:border-neutral-900 hover:text-black"
+                                >
+                                  <span>{selected.spotlight.linkLabel ?? "Open link"}</span>
+                                  <ExternalLink className="h-3 w-3" />
+                                </a>
+                              )}
+                            </div>
+                          )}
+
+                          {selected.spotlight.audioPreviewUrl && (isPlayingPreview || previewProgress > 0) && (
+                            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-neutral-200">
+                              <div
+                                className="h-full bg-blue-600 transition-[width] duration-200 ease-linear"
+                                style={{ width: `${previewProgress}%` }}
+                              />
+                            </div>
+                          )}
+
+                          {selected.spotlight.audioPreviewUrl && previewError && (
+                            <p className="mt-2 text-xs font-medium text-red-600">
+                              {previewError}
+                            </p>
+                          )}
                         </div>
                       </div>
                     </motion.div>
@@ -868,7 +1036,12 @@ export default function OffTheClock() {
                             duration: 0.4,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="rounded-2xl border border-neutral-200/90 bg-white/90 p-5 shadow-xs"
+                          className={`rounded-2xl border border-neutral-200/90 bg-white/90 p-5 shadow-xs ${
+                            selected.groups.length % 2 === 1 &&
+                            gIdx === selected.groups.length - 1
+                              ? "md:col-span-2"
+                              : ""
+                          }`}
                         >
                           <h4 className="mb-3.5 flex items-center gap-2 border-b border-dashed border-neutral-200 pb-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-neutral-800 sm:text-[13px]">
                             <span
@@ -893,7 +1066,13 @@ export default function OffTheClock() {
                                       <img
                                         src={item.coverImage}
                                         alt={item.title}
-                                        className="h-14 w-11 shrink-0 rounded-md object-cover border border-neutral-300"
+                                        className={`shrink-0 rounded-md object-cover border border-neutral-300 ${
+                                          selected.spotlight.aspect === "square"
+                                            ? "h-12 w-12"
+                                            : selected.spotlight.aspect === "wide"
+                                              ? "h-14 w-20"
+                                              : "h-16 w-11"
+                                        }`}
                                         loading="lazy"
                                       />
                                     )}

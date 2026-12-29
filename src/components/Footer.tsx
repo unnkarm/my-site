@@ -5,7 +5,7 @@
 
 import { motion } from "motion/react";
 import { FadeIn } from "./MotionReveal";
-import { Mail, Linkedin, Github, FileText, ArrowUp } from "lucide-react";
+import { Mail, Linkedin, Github, ArrowUp } from "lucide-react";
 
 export default function Footer() {
   const socialLinks = [
@@ -20,12 +20,6 @@ export default function Footer() {
       href: "https://www.linkedin.com/in/unnita-karmakar-b216a9378",
       handle: "Unnita Karmakar",
       icon: <Linkedin className="w-4 h-4 text-blue-400" />,
-    },
-    {
-      name: "Resume",
-      href: "https://drive.google.com/file/d/1uJ0ngCiKVFoCN3MQLctnShk4kgBuFAlv/view?usp=sharing",
-      handle: "Drive Link",
-      icon: <FileText className="w-4 h-4 text-cyan-400" />,
     },
     {
       name: "Gmail",
