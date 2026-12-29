@@ -335,7 +335,7 @@ export default function ProjectSpotlight() {
                           <span className="h-2.5 w-2.5 rounded-full bg-blue-300" />
                         </div>
                         <span className="ml-2 font-mono text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
-                          GRIT OS · Sample Data
+                          GRIT OS
                         </span>
                       </div>
 
