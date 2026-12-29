@@ -1,15 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,600;1,700&family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,600;1,700&family=Permanent+Marker&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
   --font-marker: "Permanent Marker", cursive;
+  --font-hand: "Caveat", cursive;
+  --color-spidey-red: #e2111c;
+  --color-spidey-blue: #2563eb;
 }
 
 /* Smooth scrolling on html */
 html {
   scroll-behavior: smooth;
+}
+
+/* Subtle comic halftone dot texture (restrained, very low opacity) */
+.bg-halftone-subtle {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+}
+
+/* Tasteful red/blue comic-print offset hover for select headings or badges */
+.spidey-offset-hover {
+  transition: text-shadow 0.25s ease, transform 0.25s ease;
+}
+.spidey-offset-hover:hover {
+  text-shadow: 2px 1.5px 0 rgba(226, 17, 28, 0.34), -1.5px -1px 0 rgba(37, 99, 235, 0.32);
+}
+
+/* Subtle button click silk-snap feedback */
+.spidey-btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Restrained horizontal scrollbar helper for compact timelines */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom selection styling */
@@ -31,6 +62,21 @@ html {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #2b46df;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 

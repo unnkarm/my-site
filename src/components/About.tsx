@@ -4,42 +4,50 @@
  */
 
 import React from "react";
-import { motion } from "motion/react";
 import { FadeIn } from "./MotionReveal";
-import { GraduationCap } from "lucide-react";
+import { WebCorner } from "./WebMotifs";
 import { TECHNO_MAIN_LOGO_ASSET } from "../assets/images/techno_main_logo";
 
 export default function About() {
   return (
     <section
       id="about"
-      className="py-24 px-6 md:px-12 bg-neutral-50/50 border-y border-neutral-100"
+      className="relative overflow-hidden py-20 px-6 md:px-12 bg-white border-t border-neutral-100"
     >
-      <div className="max-w-6xl mx-auto">
+      <WebCorner position="bottom-left" className="text-neutral-900/[0.04]" />
+
+      <div className="relative z-10 max-w-6xl mx-auto">
         {/* Large section header */}
         <FadeIn>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-black mb-16 select-none">
-            About Me &amp; <span className="font-serif italic font-normal text-blue-600">Education</span>
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-blue-600">
+            About
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-black mb-12 select-none">
+            About Me &amp;{" "}
+            <span className="font-serif italic font-normal text-blue-600">
+              Education
+            </span>
           </h2>
         </FadeIn>
 
         {/* Two column grid layout for Bio and Education */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Bio on left */}
           <div className="lg:col-span-5">
             <FadeIn delay={0.1}>
               <h3 className="text-xs font-bold tracking-widest text-neutral-400 uppercase mb-4">
                 01 . PROFILE
               </h3>
-              <p className="text-lg text-neutral-600 font-medium leading-relaxed">
-                I'm a Computer Science undergraduate who enjoys building end-to-end
-                software — from clean, responsive frontends to complex ML-driven
-                backends. 
+              <p className="text-base md:text-lg text-neutral-600 font-medium leading-relaxed">
+                I&apos;m a computer science student interested in how
+                intelligent systems are built, evaluated and turned into useful
+                products. I enjoy working across machine learning and software
+                engineering, exploring problems that involve data, mathematics
+                and technology.
               </p>
-              <p className="text-base text-neutral-500 font-medium leading-relaxed mt-4">
-                Lately, I've been exploring LLM engineering, agentic systems, and applying AI to different domains. 
-                I thrive on turning challenging ideas into working, highly polished, deployable products.
+              <p className="text-sm md:text-base text-neutral-500 font-medium leading-relaxed mt-4">
+                Outside the code, I&apos;m curious about sports, design and the
+                ways people interact with technology.
               </p>
             </FadeIn>
           </div>
@@ -50,10 +58,9 @@ export default function About() {
               <h3 className="text-xs font-bold tracking-widest text-neutral-400 uppercase mb-4">
                 02 . EDUCATION
               </h3>
-              
-              <div className="group relative bg-white border border-neutral-200/80 rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300">
+
+              <div className="group relative bg-neutral-50/50 border border-neutral-200/80 rounded-2xl p-6 md:p-8 shadow-xs hover:bg-white hover:shadow-md hover:border-blue-200/70 transition-all duration-300">
                 <div className="flex flex-col sm:flex-row gap-6 items-start">
-                  
                   {/* Techno Main Salt Lake College Logo Asset Badge */}
                   <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-neutral-50 border border-neutral-200 p-2 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300 shadow-xs overflow-hidden">
                     {TECHNO_MAIN_LOGO_ASSET ? (
@@ -93,20 +100,18 @@ export default function About() {
                     <p className="text-sm font-medium text-neutral-500 mb-4">
                       Kolkata, West Bengal
                     </p>
-                    
-                    <div className="border-t border-neutral-100 pt-4 flex items-center justify-between gap-2 text-xs font-extrabold tracking-wider text-neutral-400 uppercase">
+
+                    <div className="border-t border-neutral-200/60 pt-4 flex items-center justify-between gap-2 text-xs font-extrabold tracking-wider text-neutral-400 uppercase">
                       <div className="flex items-center gap-2">
                         <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-                        <span>Current Status: cs undergrad (3rd Year)</span>
+                        <span>Current Status: CS Undergrad (3rd Year)</span>
                       </div>
                     </div>
                   </div>
-
                 </div>
               </div>
             </FadeIn>
           </div>
-
         </div>
       </div>
     </section>

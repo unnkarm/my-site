@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
+import { MotionConfig } from "motion/react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
+import ProjectSpotlight from "./components/ProjectSpotlight";
 import Projects from "./components/Projects";
+import Hackathons, { ExperienceSection } from "./components/Hackathons";
 import Blog from "./components/Blog";
-import Hackathons from "./components/Hackathons";
+import About from "./components/About";
+import OffTheClock from "./components/OffTheClock";
+import Skills from "./components/Skills";
 import GithubStats from "./components/GithubStats";
 import Footer from "./components/Footer";
 import SpideyInteractivity from "./components/SpideyInteractivity";
@@ -16,16 +19,18 @@ export default function App() {
   useEffect(() => {
     const sectionIds = [
       "hero",
-      "about",
-      "skills",
+      "spotlight",
       "projects",
-      "blog",
+      "experience",
       "hackathons",
       "hackathons-showcase",
+      "blog",
+      "about",
+      "skills",
+      "off-the-clock",
       "footer",
     ];
 
-    // Create intersection observers for each section
     const observers = sectionIds.map((id) => {
       const el = document.getElementById(id);
       if (!el) return null;
@@ -37,12 +42,11 @@ export default function App() {
           }
         },
         {
-          // Trigger when at least 25% of the section enters the screen
-          threshold: 0.25,
-          rootMargin: "-10% 0px -20% 0px",
+          threshold: 0.2,
+          rootMargin: "-12% 0px -30% 0px",
         }
       );
-      
+
       observer.observe(el);
       return { el, observer };
     });
@@ -57,28 +61,31 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans selection:bg-blue-600 selection:text-white relative">
-      {/* Spider-Man interactive controls */}
-      <SpideyInteractivity />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-white text-black font-sans selection:bg-blue-600 selection:text-white relative">
+        {/* Lil Spidey interactive controls */}
+        <SpideyInteractivity activeSection={activeSection} />
 
-      {/* Navigation Header */}
-      <Header activeSection={activeSection} />
+        {/* Navigation Header */}
+        <Header activeSection={activeSection} />
 
-      {/* Main Sections */}
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Hackathons />
-        <GithubStats username="unnkarm" />
-        <Blog />
-      </main>
+        {/* Main Sections (A. Hero -> B. Selected Work -> C. Experience -> D. Hackathons -> E. Notes -> F. About -> Technical Capabilities -> GitHub -> G. Contact) */}
+        <main className="relative z-10">
+          <Hero />
+          <ProjectSpotlight />
+          <Projects />
+          <ExperienceSection />
+          <Hackathons />
+          <Blog />
+          <About />
+          <Skills />
+          <OffTheClock />
+          <GithubStats username="unnkarm" />
+        </main>
 
-      {/* Footer and Contacts */}
-      <Footer />
-    </div>
+        {/* Footer and Contacts */}
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
-
-

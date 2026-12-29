@@ -1,13 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" fill="#f4f4f2"/>
-  <g fill="#050505" stroke="#0d2d55" stroke-width="6" stroke-linejoin="round">
-    <path d="M112 115 62 77 74 43 108 88 92 31 116 7 126 65Z"/>
-    <path d="M144 115 194 77 182 43 148 88 164 31 140 7 130 65Z"/>
-    <path d="M110 127 54 111 35 111 38 143 96 137 48 158 35 142 38 177 80 164 104 145Z"/>
-    <path d="M146 127 202 111 221 111 218 143 160 137 208 158 221 142 218 177 176 164 152 145Z"/>
-    <path d="M111 139 72 174 91 208 116 161Z"/>
-    <path d="M145 139 184 174 165 208 140 161Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#0b0c10"/>
+  <!-- Subtle corner web whisper -->
+  <g stroke="#2563eb" stroke-opacity="0.35" stroke-width="1.2" fill="none">
+    <line x1="64" y1="0" x2="36" y2="28"/>
+    <path d="M64 12 Q52 13 48 22 Q44 26 40 28"/>
+    <path d="M64 22 Q56 23 53 29"/>
   </g>
-  <path d="M128 78 108 88 101 115 114 132 99 159 104 200 128 224 152 200 157 159 142 132 155 115 148 88Z" fill="#c91f2c" stroke="#050505" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M128 78V66" stroke="#050505" stroke-width="6" stroke-linecap="round"/>
+  <!-- Sharp minimal "U" monogram -->
+  <path
+    d="M19 18V35C19 42.732 24.82 49 32 49C39.18 49 45 42.732 45 35V18"
+    stroke="#ffffff"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <!-- Classic Spidey red & cobalt blue accent nodes -->
+  <circle cx="45" cy="17.5" r="4.2" fill="#e2111c"/>
+  <path
+    d="M19 35C19 42.732 24.82 49 32 49"
+    stroke="#2563eb"
+    stroke-width="7.5"
+    stroke-linecap="round"
+    fill="none"
+    opacity="0.55"
+  />
 </svg>
