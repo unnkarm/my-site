@@ -3,10 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+export type ProjectCategory =
+  | "AI / ML"
+  | "Research"
+  | "Software Engineering"
+  | "Product Development";
+
 export interface Project {
   id: string;
   title: string;
   tagline?: string;
+  category?: ProjectCategory;
   status?: string;
   role: string;
   date?: string;

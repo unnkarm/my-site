@@ -5,7 +5,7 @@
 
 import { motion } from "motion/react";
 import { FadeIn } from "./MotionReveal";
-import { Mail, Linkedin, Github, FileText, ArrowUp } from "lucide-react";
+import { Mail, Linkedin, Github, ArrowUp } from "lucide-react";
 
 export default function Footer() {
   const socialLinks = [
@@ -20,12 +20,6 @@ export default function Footer() {
       href: "https://www.linkedin.com/in/unnita-karmakar-b216a9378",
       handle: "Unnita Karmakar",
       icon: <Linkedin className="w-4 h-4 text-blue-400" />,
-    },
-    {
-      name: "Resume",
-      href: "https://drive.google.com/file/d/1uJ0ngCiKVFoCN3MQLctnShk4kgBuFAlv/view?usp=sharing",
-      handle: "Drive Link",
-      icon: <FileText className="w-4 h-4 text-cyan-400" />,
     },
     {
       name: "Gmail",
@@ -48,7 +42,13 @@ export default function Footer() {
   ];
 
   const handleScrollTop = () => {
+    window.dispatchEvent(new CustomEvent("spidey-navigate"));
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleFooterNav = (id: string) => {
+    window.dispatchEvent(new CustomEvent("spidey-navigate"));
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   const currentYear = new Date().getFullYear();
@@ -82,28 +82,67 @@ export default function Footer() {
                 SECTIONS
               </span>
               <button
-                onClick={() => document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" })}
+                type="button"
+                onClick={() => handleFooterNav("hero")}
                 className="hover:text-white transition-colors cursor-pointer text-left"
               >
                 HOME
               </button>
               <button
-                onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}
+                type="button"
+                onClick={() => handleFooterNav("spotlight")}
+                className="hover:text-white transition-colors cursor-pointer text-left"
+              >
+                SPOTLIGHT · GRIT
+              </button>
+              <button
+                type="button"
+                onClick={() => handleFooterNav("projects")}
+                className="hover:text-white transition-colors cursor-pointer text-left"
+              >
+                WORK
+              </button>
+              <button
+                type="button"
+                onClick={() => handleFooterNav("experience")}
+                className="hover:text-white transition-colors cursor-pointer text-left"
+              >
+                EXPERIENCE
+              </button>
+              <button
+                type="button"
+                onClick={() => handleFooterNav("hackathons")}
+                className="hover:text-white transition-colors cursor-pointer text-left"
+              >
+                HACKATHONS
+              </button>
+              <button
+                type="button"
+                onClick={() => handleFooterNav("blog")}
+                className="hover:text-white transition-colors cursor-pointer text-left"
+              >
+                NOTES
+              </button>
+              <button
+                type="button"
+                onClick={() => handleFooterNav("about")}
                 className="hover:text-white transition-colors cursor-pointer text-left"
               >
                 ABOUT
               </button>
               <button
-                onClick={() => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" })}
+                type="button"
+                onClick={() => handleFooterNav("skills")}
                 className="hover:text-white transition-colors cursor-pointer text-left"
               >
                 SKILLS
               </button>
               <button
-                onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+                type="button"
+                onClick={() => handleFooterNav("off-the-clock")}
                 className="hover:text-white transition-colors cursor-pointer text-left"
               >
-                PROJECTS
+                OFF THE CLOCK
               </button>
             </div>
 
@@ -160,16 +199,20 @@ export default function Footer() {
           </div>
         </FadeIn>
 
-        {/* Bottom bar with Copyright and Back-to-Top Button */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] font-extrabold tracking-widest text-neutral-500 uppercase select-none border-t border-neutral-900 pt-8">
+        {/* Bottom bar with Copyright, Quote, and Back-to-Top Button */}
+        <div className="relative flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] font-extrabold tracking-widest text-neutral-500 uppercase select-none border-t border-neutral-900 pt-8">
           <div>© {currentYear} Unnita Karmakar</div>
-          
+
+          <p className="font-serif italic normal-case tracking-wide text-sm sm:text-[15px] text-white/75 font-normal">
+            &ldquo;be your own superhero&rdquo;
+          </p>
+
           <button
             onClick={handleScrollTop}
             className="group flex items-center gap-2 text-neutral-400 hover:text-white transition-colors uppercase font-extrabold tracking-widest cursor-pointer"
           >
             <span>Back to top</span>
-            <div className="p-1.5 rounded-full border border-neutral-800 group-hover:border-neutral-500 group-hover:translate-y-[-2px] transition-all">
+            <div className="p-1.5 rounded-full border border-neutral-800 group-hover:border-red-500/70 group-hover:translate-y-[-2px] transition-all">
               <ArrowUp className="w-3.5 h-3.5" />
             </div>
           </button>
