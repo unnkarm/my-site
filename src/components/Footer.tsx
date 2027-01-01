@@ -23,7 +23,7 @@ export default function Footer() {
     },
     {
       name: "Gmail",
-      href: "mailto:unnitakarmakar2005@gmail.com",
+      href: "mailto:unnitakarmakarwork@gmail.com",
       handle: "Email Me",
       icon: <Mail className="w-4 h-4 text-rose-400" />,
     },

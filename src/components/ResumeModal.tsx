@@ -116,10 +116,10 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
                     <span>Kolkata, India</span>
                     <span aria-hidden="true">•</span>
                     <a
-                      href="mailto:unnitakarmakar2005@gmail.com"
+                      href="mailto:unnitakarmakarwork@gmail.com"
                       className="text-blue-700 hover:underline"
                     >
-                      unnitakarmakar2005@gmail.com
+                      unnitakarmakarwork@gmail.com
                     </a>
                     <span aria-hidden="true">•</span>
                     <a

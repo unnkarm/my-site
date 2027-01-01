@@ -72,8 +72,8 @@ export default function ContactForm() {
             <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider space-y-4 mt-4">
               <div>
                 <span className="block text-[9px] text-neutral-600 font-extrabold mb-1">EMAIL</span>
-                <a href="mailto:unnitakarmakar2005@gmail.com" className="text-black hover:text-blue-600 transition-colors">
-                  unnitakarmakar2005@gmail.com
+                <a href="mailto:unnitakarmakarwork@gmail.com" className="text-black hover:text-blue-600 transition-colors">
+                  unnitakarmakarwork@gmail.com
                 </a>
               </div>
               <div>
